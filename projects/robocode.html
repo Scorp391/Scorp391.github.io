@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="RoboCode — кейс Романа Венского об обучающей игре, в которой дети программируют робота блоками.">
+  <meta name="theme-color" content="#f4f1e8">
+  <title>RoboCode · Роман Венский</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержанию</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"></span>Роман Венский</a>
+      <nav aria-label="Основное меню"><a class="nav-link" href="../index.html">Портфолио</a></nav>
+    </div>
+  </header>
+  <main id="main" class="wrap case">
+    <div class="detail">
+      <div class="detail-copy">
+        <div class="card-meta"><span>Unity · блочное программирование</span><span class="status">В разработке</span></div>
+        <h1>RoboCode</h1>
+        <p class="lead">Игра для первых занятий программированием. Ребёнок собирает команды из блоков, запускает программу и видит, как робот следует ей на игровом поле.</p>
+        <a class="button" href="#lesson">Посмотреть пример задания</a>
+      </div>
+      <figure class="detail-image">
+        <a class="screenshot-link" href="../assets/robocode-program.png" aria-label="Открыть скриншот редактора RoboCode в полном размере">
+          <img src="../assets/robocode-program.png" width="1280" height="800" alt="Слева палитра команд, в центре блок «Вперёд», справа поле с роботом и прогнозом маршрута">
+        </a>
+        <figcaption>Редактор программы и прогноз маршрута в Unity</figcaption>
+      </figure>
+    </div>
+
+    <section id="lesson" class="case-section" aria-labelledby="lesson-title">
+      <h2 id="lesson-title">От команды до результата</h2>
+      <div class="process">
+        <div>
+          <h3>Собрать и проверить маршрут</h3>
+          <p>В одном из первых заданий до выхода две клетки. Ребёнок добавляет два блока «Вперёд». Стрелки на поле заранее показывают путь, а кольцо отмечает, где робот остановится.</p>
+        </div>
+        <div>
+          <h3>Запустить программу</h3>
+          <p>Команды можно выполнить подряд или по одной кнопкой «Шаг». Активный блок подсвечивается, а робот выполняет действие. Если маршрут получился другим, ребёнок меняет программу и пробует снова.</p>
+        </div>
+      </div>
+      <div class="gallery gallery--screens">
+        <figure>
+          <a class="screenshot-link" href="../assets/robocode-step.png" aria-label="Открыть скриншот пошагового выполнения в полном размере">
+            <img src="../assets/robocode-step.png" width="1280" height="800" alt="Рамка «Повтори» с командой «Вперёд» и кнопка «Шаг» под полем робота" loading="lazy">
+          </a>
+          <figcaption>Пошаговый режим на задании с повторением</figcaption>
+        </figure>
+        <figure>
+          <a class="screenshot-link" href="../assets/robocode-success.png" aria-label="Открыть скриншот завершённого задания в полном размере">
+            <img src="../assets/robocode-success.png" width="1280" height="800" alt="Два блока «Вперёд», робот у выхода и сообщение об успешном выполнении" loading="lazy">
+          </a>
+          <figcaption>Два блока «Вперёд» привели робота к выходу</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="comparison-title">
+      <h2 id="comparison-title">Один маршрут, две программы</h2>
+      <p>В отдельном задании ребёнок проходит одно поле двумя способами. Сначала ставит три блока «Вперёд». Затем помещает один блок «Вперёд» в рамку «Повтори 3 раза». На экране сравнения видно, что в первой программе три блока, во второй два, а робот в обоих случаях делает три шага.</p>
+      <div class="gallery gallery--screens">
+        <figure>
+          <a class="screenshot-link" href="../assets/robocode-compare.png" aria-label="Открыть скриншот сравнения программ в полном размере">
+            <img src="../assets/robocode-compare.png" width="1280" height="800" alt="Экран сравнения. Три блока и три шага в первом решении, два блока и три шага во втором" loading="lazy">
+          </a>
+          <figcaption>Экран сравнивает длину программы и количество шагов робота</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="process-title">
+      <h2 id="process-title">Как я работал над игрой</h2>
+      <p>Сначала собрал клеточное поле и исполнитель команд. Затем добавил задания, в которых команды появляются постепенно, а поверх того же исполнителя сделал блочный редактор, прогноз пути и пошаговый запуск. В Unity Play Mode проверял прохождение заданий, остановку у препятствий и читаемость редактора на разных размерах экрана.</p>
+    </section>
+  </main>
+</body>
+</html>
