@@ -169,6 +169,22 @@ img { display: block; max-width: 100%; }
 
 .case-section h3 { font-size: 1.125rem; margin-block-end: var(--space); }
 .case-section p { color: var(--muted); line-height: 1.65; max-width: 65ch; }
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space) calc(3 * var(--space));
+  font-style: normal;
+}
+
+.contact-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+  font-weight: 650;
+  text-underline-offset: .25em;
+}
+
+.contact-links a:hover { color: var(--accent); }
 .process { display: grid; gap: calc(3 * var(--space)); }
 .gallery { display: grid; gap: calc(2 * var(--space)); grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .gallery--pair { max-width: 36rem; margin-block-start: calc(3 * var(--space)); }
