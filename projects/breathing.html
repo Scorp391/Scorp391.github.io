@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="«Дыхание» — кейс Романа Венского о разработке Android-приложения для дыхательных практик на Unity.">
+  <meta name="theme-color" content="#f4f1e8">
+  <title>Дыхание · Роман Венский</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержанию</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"></span>Роман Венский</a>
+      <nav aria-label="Основное меню"><a class="nav-link" href="../index.html">Портфолио</a></nav>
+    </div>
+  </header>
+  <main id="main" class="wrap case">
+    <div class="detail">
+      <div class="detail-copy">
+        <div class="card-meta"><span>Unity · Android</span><span class="status">Тестовая версия</span></div>
+        <h1>Дыхание</h1>
+        <p class="lead">Приложение для дыхательных практик. Пользователь выбирает программу и следит за её ритмом по анимации круга, таймеру и звуковым подсказкам.</p>
+        <a class="button" href="#practice">Посмотреть сценарий</a>
+      </div>
+      <figure class="detail-image detail-image--app">
+        <a class="screenshot-link" href="../assets/breathing-session.png" aria-label="Открыть скриншот практики в полном размере">
+          <img src="../assets/breathing-session.png" width="540" height="960" alt="Экран активной практики с анимированным кругом, названием фазы и таймером">
+        </a>
+        <figcaption>Активная практика · кадр из Unity</figcaption>
+      </figure>
+    </div>
+
+    <section id="practice" class="case-section" aria-labelledby="practice-title">
+      <h2 id="practice-title">От выбора программы до результата</h2>
+      <div class="process">
+        <div>
+          <h3>Выбрать и подготовиться</h3>
+          <p>В каталоге видны название, короткая подсказка и длительность программы. После выбора открывается экран с полным описанием. Практика начинается после отдельного нажатия «Старт» и отсчёта.</p>
+        </div>
+        <div>
+          <h3>Следить за ритмом и посмотреть итог</h3>
+          <p>Круг меняет размер вместе с фазой, а текст и звук подсказывают переход. Сеанс можно поставить на паузу и продолжить. В итогах видны фактическое время и число завершённых циклов. Отсюда можно повторить практику или выбрать другую.</p>
+        </div>
+      </div>
+      <div class="gallery gallery--app">
+        <figure>
+          <a class="screenshot-link" href="../assets/breathing-catalog.png" aria-label="Открыть скриншот каталога в полном размере">
+            <img src="../assets/breathing-catalog.png" width="540" height="960" alt="Каталог дыхательных программ с короткими описаниями и длительностью" loading="lazy">
+          </a>
+          <figcaption>Каталог программ</figcaption>
+        </figure>
+        <figure>
+          <a class="screenshot-link" href="../assets/breathing-preparation.png" aria-label="Открыть скриншот подготовки в полном размере">
+            <img src="../assets/breathing-preparation.png" width="540" height="960" alt="Экран подготовки с описанием выбранной программы и кнопкой «Старт»" loading="lazy">
+          </a>
+          <figcaption>Описание и старт выбранной практики</figcaption>
+        </figure>
+        <figure>
+          <a class="screenshot-link" href="../assets/breathing-result.png" aria-label="Открыть скриншот результата в полном размере">
+            <img src="../assets/breathing-result.png" width="540" height="960" alt="Итоги сеанса с количеством циклов, длительностью и кнопкой повтора" loading="lazy">
+          </a>
+          <figcaption>Результат сеанса «Гудение 3–5» · 11 циклов за 1:28</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="process-title">
+      <h2 id="process-title">Как я работал над приложением</h2>
+      <p>Разделил выбор, подготовку, практику и результат на отдельные экраны. Описание и настройки ритма задаются для каждой программы, а запуск, пауза и учёт времени работают через общий механизм сеанса. В Unity Play Mode проверял, что пауза останавливает таймер, а итог записывается в историю один раз даже при повторной остановке.</p>
+    </section>
+  </main>
+</body>
+</html>

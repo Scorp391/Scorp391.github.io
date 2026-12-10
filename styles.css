@@ -79,6 +79,7 @@ img { display: block; max-width: 100%; }
 .cover-image { aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radius); background: var(--ink); }
 .cover-image img { width: 100%; height: 100%; object-fit: cover; object-position: center 68%; }
 .cover-image--full img { object-fit: contain; object-position: center; }
+.cover-image--breathing img { object-position: center 44%; }
 
 .project-grid {
   display: grid;
@@ -176,6 +177,8 @@ img { display: block; max-width: 100%; }
 .gallery--screens figcaption { max-width: 58ch; }
 .screenshot-link { display: block; border-radius: var(--radius); }
 .screenshot-link img { width: 100%; height: auto; border-radius: inherit; }
+.detail-image--app { width: min(100%, 20rem); justify-self: center; }
+.gallery--app { grid-template-columns: minmax(0, 1fr); max-width: 21rem; margin-block-start: calc(3 * var(--space)); }
 .showcase { display: grid; align-items: start; gap: calc(3 * var(--space)); }
 .showcase video {
   display: block;
@@ -195,6 +198,7 @@ img { display: block; max-width: 100%; }
   .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 54rem; }
   .gallery--pair { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 36rem; }
   .gallery--screens { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; }
+  .gallery--app { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 63rem; }
 }
 
 @media (min-width: 64rem) {
