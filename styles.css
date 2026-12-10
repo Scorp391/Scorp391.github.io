@@ -201,6 +201,6 @@ img { display: block; max-width: 100%; }
   .gallery--app { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 63rem; }
 }
 
-@media (min-width: 64rem) {
-  .project-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (min-width: 72rem) {
+  .project-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }

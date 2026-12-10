@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="«Монстры батл» — кейс Романа Венского о разработке тактического автобоя с автономными бойцами и управляемым капитаном в Unity.">
+  <meta name="theme-color" content="#f4f1e8">
+  <title>Монстры батл · Роман Венский</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержанию</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"></span>Роман Венский</a>
+      <nav aria-label="Основное меню"><a class="nav-link" href="../index.html">Портфолио</a></nav>
+    </div>
+  </header>
+  <main id="main" class="wrap case">
+    <div class="detail">
+      <div class="detail-copy">
+        <div class="card-meta"><span>Unity · тактический автобой</span><span class="status">Рабочий прототип</span></div>
+        <h1>Монстры батл</h1>
+        <p class="lead">Два отряда сражаются за артефакты. Игрок набирает команду, двигает капитана и отдаёт общие приказы. Бойцы сами решают, когда атаковать, подбирать припасы или помогать товарищу.</p>
+        <a class="button" href="#raid">Посмотреть, как проходит рейд</a>
+      </div>
+      <figure class="detail-image">
+        <a class="screenshot-link" href="../assets/monsters-battle.png" aria-label="Открыть скриншот поля боя в полном размере">
+          <img src="../assets/monsters-battle.png" width="1280" height="720" alt="Общий вид поля боя с двумя отрядами, артефактами и кнопками приказов">
+        </a>
+        <figcaption>Рейд за артефактами · кадр из Unity</figcaption>
+      </figure>
+    </div>
+
+    <section id="raid" class="case-section" aria-labelledby="raid-title">
+      <h2 id="raid-title">Как проходит рейд</h2>
+      <div class="process">
+        <div>
+          <h3>Собрать отряд</h3>
+          <p>Перед боем игрок выбирает троих монстров и назначает им роли. Один из возможных составов — тяжеловес, камнемёт и санитар. Камнемёт может подбирать и бросать камни, а санитар — поднимать поверженных союзников. Капитан становится четвёртым участником.</p>
+        </div>
+        <div>
+          <h3>Поддержать бойцов и захватить цель</h3>
+          <p>Игрок перемещает капитана, подбадривает бойцов поблизости и меняет общий приказ — «В атаку», «Осторожно» или «Вместе». Чтобы выиграть рейд, нужно захватить три артефакта противника или вывести из строя весь его отряд. Удар может прервать захват, поэтому прикрытие имеет значение.</p>
+        </div>
+      </div>
+      <div class="gallery gallery--screens">
+        <figure>
+          <a class="screenshot-link" href="../assets/monsters-team.png" aria-label="Открыть скриншот выбора отряда в полном размере">
+            <img src="../assets/monsters-team.png" width="1280" height="720" alt="Экран выбора отряда с тяжеловесом, камнемётом, санитаром и капитаном" loading="lazy">
+          </a>
+          <figcaption>Выбор бойцов и ролей перед рейдом</figcaption>
+        </figure>
+        <figure>
+          <a class="screenshot-link" href="../assets/monsters-result.png" aria-label="Открыть скриншот результата рейда в полном размере">
+            <img src="../assets/monsters-result.png" width="1280" height="720" alt="Экран победы после захвата трёх артефактов с краткой историей боя" loading="lazy">
+          </a>
+          <figcaption>Итог рейда показывает причину победы и события матча</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="process-title">
+      <h2 id="process-title">Как мы работали над игрой</h2>
+      <div class="process">
+        <div>
+          <h3>От автобоя на сетке к рейду</h3>
+          <p>Начали с двух команд на простой арене. Бойцы уже оценивали доступные действия с помощью Utility AI и учитывали общий приказ. Затем добавили маршруты, укрытия, подбираемые предметы и цель рейда. Различия между бойцами и предметами задавали в профилях Unity, чтобы новые персонажи могли пользоваться общими правилами.</p>
+        </div>
+        <div>
+          <h3>Проверить, когда помощь оправдана</h3>
+          <p>Вместе с Codex сравнивали версии поведения отряда при одинаковых составах, приказах и начальных условиях. Отдельно проверяли эпизод с поверженным союзником. Боец оценивает время на подход и лечение, угрозу поблизости и наличие прикрытия. Другой союзник может занять позицию рядом и прикрыть его.</p>
+        </div>
+      </div>
+      <div class="gallery gallery--screens">
+        <figure>
+          <a class="screenshot-link" href="../assets/monsters-first-prototype.png" aria-label="Открыть скриншот раннего прототипа в полном размере">
+            <img src="../assets/monsters-first-prototype.png" width="1280" height="720" alt="Первый прототип автобоя с условными бойцами на клетчатой арене" loading="lazy">
+          </a>
+          <figcaption>Первый прототип · две команды и приказы на простой арене</figcaption>
+        </figure>
+        <figure>
+          <a class="screenshot-link" href="../assets/monsters-covering-ally.png" aria-label="Открыть скриншот лечения под прикрытием в полном размере">
+            <img src="../assets/monsters-covering-ally.png" width="640" height="480" alt="Один монстр лечит поверженного товарища, другой прикрывает лечащего бойца" loading="lazy">
+          </a>
+          <figcaption>Проверка в Unity · один боец лечит союзника, другой его прикрывает</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
