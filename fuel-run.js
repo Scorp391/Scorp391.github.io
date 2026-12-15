@@ -3,7 +3,8 @@
   const object = document.querySelector("[data-fuel-object]");
   const label = object.querySelector("[data-fuel-label]");
   const dialog = document.querySelector(".truck-dialog");
-  const input = matchMedia("(any-pointer: fine) and (prefers-reduced-motion: no-preference), (any-pointer: coarse) and (prefers-reduced-motion: no-preference)");
+  const input = matchMedia("(any-pointer: fine), (any-pointer: coarse)");
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const compactInput = matchMedia("(max-width: 720px) and (any-pointer: coarse)");
   const score = document.querySelector("[data-fuel-score]");
   const cargo = document.querySelector("[data-fuel-cargo]");
@@ -42,8 +43,12 @@
     return min + Math.random() * (max - min);
   }
 
+  function playable() {
+    return !reducedMotion.matches && (input.matches || navigator.maxTouchPoints > 0);
+  }
+
   function updateStatus() {
-    status.textContent = input.matches ? announcement : "Мини-рейс доступен с мышью или касанием, когда разрешена анимация.";
+    status.textContent = playable() ? announcement : "Мини-рейс доступен с мышью или касанием, когда разрешена анимация.";
   }
 
   function updateScore() {
@@ -97,7 +102,7 @@
 
   function showWhenReady() {
     clearTimeout(wakeTimer);
-    if (readyAt === undefined || !input.matches || document.hidden || dialog.open || scrollTimer !== undefined) {
+    if (readyAt === undefined || !playable() || document.hidden || dialog.open || scrollTimer !== undefined) {
       object.hidden = true;
       return;
     }
@@ -184,10 +189,12 @@
   else addEventListener("load", start, { once: true });
 
   document.addEventListener("visibilitychange", showWhenReady);
-  input.addEventListener("change", () => {
+  function refreshAvailability() {
     updateStatus();
     showWhenReady();
-  });
+  }
+  input.addEventListener("change", refreshAvailability);
+  reducedMotion.addEventListener("change", refreshAvailability);
   addEventListener("scroll", schedulePlacement, { passive: true });
   addEventListener("resize", schedulePlacement);
   dialog.addEventListener("toggle", showWhenReady);

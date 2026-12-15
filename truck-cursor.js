@@ -3,7 +3,7 @@
   if (!atlas) return;
   const anglePerFrame = 2 * Math.PI / atlas.frames.length;
   const frameHeading = (index) => index * anglePerFrame - Math.PI / 2;
-  const enabled = matchMedia("(prefers-reduced-motion: no-preference)");
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   document.body.insertAdjacentHTML("beforeend", `
     <div class="truck-effect" aria-hidden="true" hidden>
       <svg class="truck-mask" width="0" height="0" focusable="false">
@@ -37,7 +37,8 @@
   const mask = effect.querySelector("mask");
   const controls = "button, summary, [role=button], a.button, a.primary, .route-stops a";
   const tapControls = `${controls}, a, input, select, textarea, label, [role=link], [contenteditable]:not([contenteditable=false]), video, audio`;
-  const surfaces = "header, nav, main :is(h1, h2, h3, h4, h5, h6, button, video, table), main a:not(:has(img))";
+  const main = document.querySelector("main");
+  const surfaces = "h1, h2, h3, h4, h5, h6, a, button, video, table";
   const stickyNav = document.querySelector(".route-nav");
   const dialog = document.querySelector(".truck-dialog");
   const settings = {
@@ -116,7 +117,8 @@
       makeRect({ x, y: y + scrollY, width, height }, "black")
     ));
     stickyCutout = makeRect({ x: 0, y: 0, width: 0, height: 0 }, "black");
-    mask.replaceChildren(makeRect({ x: 0, y: 0, width, height }, "white"), scrollingMask, stickyCutout);
+    mask.textContent = "";
+    mask.append(makeRect({ x: 0, y: 0, width, height }, "white"), scrollingMask, stickyCutout);
     maskScrollY = undefined;
     moveMask(scrollY);
   }
@@ -140,11 +142,12 @@
     const radius = Math.ceil(Math.hypot(markerWidth, markerHeight) / 2) + settings.margin;
     const width = document.documentElement.clientWidth;
     const height = innerHeight;
-    const boxes = [...document.querySelectorAll(`${surfaces}, ${controls}`)]
+    const content = [...main.querySelectorAll(surfaces)].filter((element) => !element.matches("a") || !element.querySelector("img"));
+    const boxes = [...document.querySelectorAll(`header, nav, ${controls}`), ...content]
       .filter((element) => !stickyNav?.contains(element))
       .flatMap((element) => [...element.getClientRects()]);
     const range = document.createRange();
-    for (const element of document.querySelectorAll("main :is(p, h1, h2, h3, h4, h5, h6, li, dt, dd, th, td, figcaption), main a:has(img)")) {
+    for (const element of main.querySelectorAll("p, h1, h2, h3, h4, h5, h6, li, dt, dd, th, td, figcaption, a")) {
       const text = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
       while (text.nextNode()) {
         if (!text.currentNode.textContent.trim()) continue;
@@ -340,8 +343,15 @@
     frame = null;
     if (layoutChanged) {
       layoutChanged = false;
+      const previousSpace = space;
       space = createSpace();
-      if (parkedAt) updateDestination(parkedAt, true);
+      if (space.width !== previousSpace.width || space.height !== previousSpace.height) {
+        sizeCanvases();
+        position = keepInView(position);
+        lastTrack = undefined;
+      }
+      if (idling) cursor = position;
+      else updateDestination(parkedAt, true);
     }
     const dt = previousTime ? Math.min(0.04, (now - previousTime) / 1000) : 1 / 60;
     previousTime = now;
@@ -425,8 +435,17 @@
   }
 
   function follow(event) {
-    if (!enabled.matches || event.pointerType !== "mouse" || event.buttons || dialog?.open) return;
+    if (reducedMotion.matches || event.pointerType !== "mouse" || event.buttons || dialog?.open) return;
     driveTo(event, false);
+  }
+
+  function sizeCanvases() {
+    const pixelRatio = Math.min(devicePixelRatio, 2);
+    for (const context of [drawing, exhaust]) {
+      context.canvas.width = Math.round(space.width * pixelRatio);
+      context.canvas.height = Math.round(space.height * pixelRatio);
+      context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+    }
   }
 
   function driveTo(event, viaTouch) {
@@ -439,12 +458,7 @@
     if (!space) {
       lastScrollY = scrollY;
       space = createSpace();
-      const pixelRatio = Math.min(devicePixelRatio, 2);
-      for (const context of [drawing, exhaust]) {
-        context.canvas.width = Math.round(space.width * pixelRatio);
-        context.canvas.height = Math.round(space.height * pixelRatio);
-        context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-      }
+      sizeCanvases();
       const dock = document.querySelector(".truck-dock")?.getBoundingClientRect();
       const fallback = viaTouch ? { x: pointer.x, y: 0 } : pointer;
       const entry = dock && dock.bottom > 0 && dock.top < space.height
@@ -460,7 +474,7 @@
   function startTap(event) {
     if (event.pointerType !== "touch") return;
     tap = undefined;
-    if (!event.isPrimary || !enabled.matches || dialog?.open || event.target.closest(tapControls)) return;
+    if (!event.isPrimary || reducedMotion.matches || dialog?.open || event.target.closest(tapControls)) return;
     tap = { id: event.pointerId, x: event.clientX, y: event.clientY, startedAt: event.timeStamp };
   }
 
@@ -474,7 +488,7 @@
     if (tap?.id !== event.pointerId) return;
     const duration = event.timeStamp - tap.startedAt;
     tap = undefined;
-    if (duration > settings.tapDuration || !enabled.matches || dialog?.open) return;
+    if (duration > settings.tapDuration || reducedMotion.matches || dialog?.open) return;
     const target = document.elementFromPoint(event.clientX, event.clientY);
     if (!target || target.closest(tapControls)) return;
     driveTo(event, true);
@@ -496,7 +510,7 @@
   }
 
   function boostOnWheel(event) {
-    if (event.ctrlKey || !event.deltaY || !enabled.matches || dialog?.open) return;
+    if (event.ctrlKey || !event.deltaY || reducedMotion.matches || dialog?.open) return;
     if (!space || idling || touchDriving) {
       const { clientX, clientY, target } = event;
       follow({ clientX, clientY, target, pointerType: "mouse" });
@@ -556,14 +570,17 @@
   }, { passive: true });
   addEventListener("scroll", syncPageScroll, { passive: true });
   addEventListener("wheel", boostOnWheel, { passive: true });
-  addEventListener("resize", reset);
+  addEventListener("resize", () => {
+    if (touchDriving || tap) refreshLayout();
+    else reset();
+  });
   addEventListener("blur", idleOutside);
   document.documentElement.addEventListener("pointerleave", (event) => {
     if (event.pointerType === "mouse") idleOutside();
   });
   document.addEventListener("visibilitychange", pauseInBackground);
   document.addEventListener("toggle", refreshLayout, true);
-  new ResizeObserver(refreshLayout).observe(document.querySelector("main"));
+  if ("ResizeObserver" in window) new ResizeObserver(refreshLayout).observe(main);
   document.querySelector("[data-inspect]")?.addEventListener("click", reset);
-  enabled.addEventListener("change", reset);
+  reducedMotion.addEventListener("change", reset);
 })();

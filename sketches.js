@@ -13,7 +13,14 @@ function updateRoute() {
     return Math.max(0, Math.min(end, section.getBoundingClientRect().top + scrollY - clearance));
   });
   const current = Math.max(0, Math.min(end, scrollY));
-  const stop = current === 0 ? 0 : stops.findLastIndex((offset) => offset <= current + 1);
+  let stop = 0;
+  if (current > 0) {
+    for (let index = stops.length - 1; index > 0; index--) {
+      if (stops[index] > current + 1) continue;
+      stop = index;
+      break;
+    }
+  }
   if (stop !== activeStop) {
     links[activeStop]?.removeAttribute("aria-current");
     links[stop].setAttribute("aria-current", "location");
@@ -33,11 +40,12 @@ addEventListener("load", scheduleRouteUpdate, { once: true });
 updateRoute();
 
 function portfolioOccupiedAreas(...additionalSurfaces) {
-  const surfaces = "header, nav, main :is(figure, a, button, video, table), .catalog-preview, .fuel-board";
+  const surfaces = "header, nav, main figure, main a, main button, main video, main table, .catalog-preview, .fuel-board";
   const boxes = [...document.querySelectorAll([surfaces, ...additionalSurfaces].join(", "))]
     .flatMap((element) => [...element.getClientRects()]);
   const range = document.createRange();
-  for (const element of document.querySelectorAll("main :is(h1, h2, p, figcaption)")) {
+  const main = document.querySelector("main");
+  for (const element of main.querySelectorAll("h1, h2, p, figcaption")) {
     const text = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
     while (text.nextNode()) {
       if (!text.currentNode.textContent.trim()) continue;
