@@ -2,81 +2,135 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="AI-проекты геймдизайнера Романа Венского. Игры и приложения на Unity, созданные в паре с Codex от OpenAI.">
-  <meta name="theme-color" content="#f4f1e8">
-  <title>Мои AI-проекты · Роман Венский</title>
-  <link rel="stylesheet" href="styles.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Маршрут · Портфолио Романа Венского</title>
+  <meta name="description" content="Портфолио геймдизайнера и Unity-разработчика Романа Венского. Проект «Бензовоз», разборы работы с ИИ и другие игры.">
+  <link rel="stylesheet" href="sketches.css">
+  <script defer src="sketches.js"></script>
+  <link rel="stylesheet" href="truck-cursor.css">
+  <script defer src="assets/benzovoz-atlas.js"></script>
+  <script defer src="truck-cursor.js"></script>
+  <link rel="stylesheet" href="fuel-run.css">
+  <script defer src="fuel-run.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">К содержанию</a>
-  <header class="site-header">
-    <div class="wrap bar">
-      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Роман Венский</a>
-      <nav aria-label="Основное меню"><a class="nav-link" href="#contact">Для связи</a></nav>
-    </div>
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="toolbar">
+    <strong class="truck-brand"><span class="truck-dock" aria-hidden="true"><span class="truck-sprite"></span></span><span>Маршрут · портфолио</span></strong>
   </header>
-  <main id="main" class="wrap">
-    <div class="intro">
-      <h1>Мои AI-проекты</h1>
-      <p class="lead">Я геймдизайнер, Unity-разработчик и преподаватель. Идеи для проектов беру из реальных ситуаций, с которыми сталкиваюсь.</p>
-      <p class="lead">Мой компаньон в разработке — Codex от OpenAI.</p>
+  <nav class="route-nav" aria-label="Разделы портфолио">
+    <div class="frame route-inner">
+      <div class="route-stops">
+        <a href="#benzovoz" aria-current="location">Бензовоз</a>
+        <a href="#practice">Работа с ИИ</a>
+        <a href="#projects">Проекты</a>
+        <a class="fuel-score" href="#results">
+          <span>Очки <strong data-fuel-score>0</strong></span>
+          <span class="fuel-cargo" data-fuel-cargo hidden aria-label="Канистра на борту"></span>
+        </a>
+        <a href="#contact">Связь</a>
+      </div>
     </div>
-    <div class="project-grid">
-      <article class="project-card" aria-labelledby="benzovoz-title">
-        <div class="cover-image">
-          <img src="assets/benzovoz-cover.png" width="1170" height="2079" alt="Постановочный кадр из Unity. Бензовоз на трассе среди машин и препятствий">
+  </nav>
+  <main id="main">
+    <section class="hero" id="benzovoz" aria-labelledby="hero-title">
+      <div class="hero-inner frame">
+        <div class="hero-copy">
+          <p class="identity">Роман Венский <span>Геймдизайн · Unity</span></p>
+          <p class="eyebrow">Главный проект · мобильная аркада</p>
+          <h1 id="hero-title">Проект <span>«Бензовоз»</span></h1>
+          <p class="lead">Довези топливо по опасной трассе, чтобы в посёлке снова зажёгся свет.</p>
+          <a class="primary" href="projects/benzovoz-preview.html">Открыть кейс <span aria-hidden="true">↗</span></a>
+          <p class="credit">Геймдизайн, руководство проектом и разработка в Unity</p>
         </div>
-        <div class="project-copy">
-          <p class="card-meta">Мобильная аркада · Unity</p>
-          <h2 id="benzovoz-title">Бензовоз Arcade</h2>
-          <p>Рейс на тяжёлом грузовике, от которого зависит свет в посёлке.</p>
-          <a class="button" href="projects/benzovoz-arcade.html" aria-label="Открыть кейс «Бензовоз Arcade»">Открыть кейс</a>
-        </div>
-      </article>
-      <article class="project-card" aria-labelledby="robocode-title">
-        <div class="cover-image cover-image--full">
-          <img src="assets/robocode-program.png" width="1280" height="800" alt="Палитра команд, программа из блоков и игровое поле с роботом">
-        </div>
-        <div class="project-copy">
-          <p class="card-meta">Обучающая игра · Unity</p>
-          <h2 id="robocode-title">RoboCode</h2>
-          <p>Ребёнок собирает программу из блоков и ведёт робота к выходу.</p>
-          <a class="button" href="projects/robocode.html" aria-label="Открыть кейс RoboCode">Открыть кейс</a>
-        </div>
-      </article>
-      <article class="project-card" aria-labelledby="breathing-title">
-        <div class="cover-image cover-image--breathing">
-          <img src="assets/breathing-session.png" width="540" height="960" alt="Светящийся круг на экране дыхательной практики">
-        </div>
-        <div class="project-copy">
-          <p class="card-meta">Приложение · Unity · Android</p>
-          <h2 id="breathing-title">Дыхание</h2>
-          <p>Дыхательные практики с визуальным ритмом, звуковыми подсказками и итогом сеанса.</p>
-          <a class="button" href="projects/breathing.html" aria-label="Открыть кейс «Дыхание»">Открыть кейс</a>
-        </div>
-      </article>
-      <article class="project-card" aria-labelledby="monsters-title">
-        <div class="cover-image cover-image--full">
-          <img src="assets/monsters-battle.png" width="1280" height="720" alt="Два отряда монстров на поле боя с артефактами и укрытиями" loading="lazy">
-        </div>
-        <div class="project-copy">
-          <p class="card-meta">Тактический автобой · Unity</p>
-          <h2 id="monsters-title">Монстры батл</h2>
-          <p>Собери отряд, веди капитана и захватывай артефакты.</p>
-          <a class="button" href="projects/monster-battler.html" aria-label="Открыть кейс «Монстры батл»">Открыть кейс</a>
-        </div>
-      </article>
-    </div>
-    <section id="contact" class="case-section" aria-labelledby="contact-title">
-      <h2 id="contact-title">Для связи</h2>
-      <address class="contact-links">
-        <a href="mailto:scorp391@yandex.ru">scorp391@yandex.ru</a>
-        <a href="tel:+79788961381">+7 978 896 13 81</a>
-        <a href="https://t.me/VenskiyRoman" aria-label="Telegram @VenskiyRoman">@VenskiyRoman</a>
-      </address>
-      <p>По номеру телефона меня можно найти в Telegram и MAX.</p>
+        <figure class="hero-media">
+          <img src="assets/benzovoz-cover.png" width="1170" height="2079" alt="Бензовоз на дороге среди препятствий. Постановочный кадр из Unity">
+          <figcaption><button type="button" class="inspect" data-inspect>Рассмотреть бензовоз</button></figcaption>
+        </figure>
+      </div>
     </section>
+
+    <div class="frame journey">
+      <div class="chapters">
+        <section class="chapter practice" id="practice" aria-labelledby="practice-title">
+          <div class="chapter-copy">
+            <p class="eyebrow">Разборы из проекта</p>
+            <h2 id="practice-title">Как я работаю с ИИ</h2>
+            <p>От дизайнерской задачи до контрольного заезда в Unity.</p>
+            <a class="feature" href="projects/benzovoz-preview.html#handling">
+              <strong>Управление грузовиком</strong>
+              <span>Сравнение настроек заноса, камеры и подвески</span>
+            </a>
+            <a class="feature" href="projects/benzovoz-preview.html#level-generation">
+              <strong>Генератор уровней и баланс</strong>
+              <span>Как ритм рейса 2‑1 превратился в параметры Unity</span>
+            </a>
+          </div>
+          <figure class="chapter-media">
+            <img src="assets/benzovoz-level-21-fork.png" alt="Тестовый участок развилки рейса 2‑1 в Unity" loading="lazy">
+            <figcaption>Рейс 2‑1 · тестовая развилка</figcaption>
+          </figure>
+        </section>
+        <section class="chapter projects" id="projects" aria-labelledby="projects-title">
+          <h2 id="projects-title">Другие проекты</h2>
+          <div class="project-gallery">
+            <div class="project-list">
+              <a href="projects/robocode.html">
+                <img src="assets/robocode-program.png" alt="" loading="lazy">
+                <strong>RoboCode</strong>
+                <span>Обучающая игра</span>
+              </a>
+              <a href="projects/breathing.html">
+                <img src="assets/breathing-session.png" alt="" loading="lazy">
+                <strong>Дыхание</strong>
+                <span>Android-приложение</span>
+              </a>
+              <a href="projects/monster-battler.html">
+                <img src="assets/monsters-battle.png" alt="" loading="lazy">
+                <strong>Монстры батл</strong>
+                <span>Тактический автобой</span>
+              </a>
+            </div>
+            <div class="catalog-preview" aria-hidden="true">
+              <img src="assets/robocode-program.png" alt="" loading="lazy">
+            </div>
+          </div>
+        </section>
+        <section class="chapter fuel-results" id="results" aria-labelledby="results-title" data-fuel-run>
+          <h2 id="results-title">Результаты рейса</h2>
+          <p>Подъедьте к канистре, затем доставьте её на АЗС. За каждую доставку начисляется одно очко.</p>
+          <dl class="fuel-board">
+            <div><dt>Собрано</dt><dd data-fuel-collected>0</dd></div>
+            <div><dt>Доставлено</dt><dd data-fuel-delivered>0</dd></div>
+            <div><dt>Очки</dt><dd data-fuel-total>0</dd></div>
+          </dl>
+          <p class="fuel-status" role="status" data-fuel-status>Ожидаем первую канистру.</p>
+        </section>
+        <section class="chapter contact" id="contact" aria-labelledby="contact-title">
+          <h2 id="contact-title">Для связи</h2>
+          <address class="contact-links">
+            <a href="mailto:scorp391@yandex.ru">scorp391@yandex.ru</a>
+            <a href="tel:+79788961381">+7 978 896 13 81</a>
+            <a href="https://t.me/VenskiyRoman" aria-label="Telegram @VenskiyRoman">@VenskiyRoman</a>
+          </address>
+          <p>По номеру телефона меня можно найти в Telegram и MAX.</p>
+        </section>
+      </div>
+    </div>
+    <div class="fuel-pickup" data-fuel-object hidden aria-hidden="true">
+      <span class="fuel-icon"></span>
+      <span class="fuel-label" data-fuel-label></span>
+    </div>
+    <dialog class="truck-dialog" aria-labelledby="truck-title">
+      <form method="dialog">
+        <h2 id="truck-title">Проект «Бензовоз»</h2>
+        <button value="close" autofocus>Закрыть</button>
+      </form>
+      <figure>
+        <div class="truck-sprite" role="img" aria-label="Оранжевый бензовоз из игры, вид сверху под углом"></div>
+        <figcaption>Бензовоз из постановочного кадра Unity</figcaption>
+      </figure>
+    </dialog>
   </main>
 </body>
 </html>

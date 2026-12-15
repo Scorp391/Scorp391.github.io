@@ -1,0 +1,46 @@
+.truck-effect {
+  --truck-width: 64px;
+  --truck-height: 64px;
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+.truck-effect[hidden] { display: none; }
+.truck-brand { display: inline-flex; align-items: center; gap: 8px; }
+.truck-dock {
+  display: inline-grid;
+  place-items: center;
+  inline-size: clamp(20px, 5vw, 32px);
+  block-size: clamp(28px, 6.8vw, 44px);
+  flex: none;
+  pointer-events: none;
+}
+.truck-dock .truck-sprite { width: 100%; }
+.truck-driving .truck-dock { visibility: hidden; }
+.truck-mask { position: absolute; }
+.tire-traces { display: block; width: 100%; height: 100%; mask: url("#truck-content-mask"); }
+.truck-flame { position: absolute; inset: 0; }
+.truck-particles { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; }
+.truck-marker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--truck-width);
+  height: var(--truck-height);
+  transform: translate3d(var(--truck-x), var(--truck-y), 0) translate(-50%, -50%);
+  filter: drop-shadow(2px 3px 2px #0008);
+}
+/* A 4 × 4 atlas. The dock uses the same southeast frame as the initial driving pose. */
+.truck-sprite {
+  aspect-ratio: 1;
+  background: url("assets/benzovoz-atlas.png") var(--truck-column, 66.6667%) var(--truck-row, 33.3333%) / 400% 400% no-repeat;
+}
+
+@media (max-width: 600px), (max-height: 500px) {
+  .truck-effect { --truck-width: 40px; --truck-height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .truck-effect { display: none; }
+  .truck-driving .truck-dock { visibility: visible; }
+}
