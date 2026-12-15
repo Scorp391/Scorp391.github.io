@@ -57,7 +57,45 @@ function portfolioOccupiedAreas(...additionalSurfaces) {
 }
 
 const truckDialog = document.querySelector(".truck-dialog");
+const turntable = truckDialog.querySelector("[data-truck-turntable]");
+const { columns, rows, defaultFrame, frames } = globalThis.benzovozAtlas;
+let angle = defaultFrame;
+let drag = null;
+
+function showTruckAngle(nextAngle) {
+  angle = nextAngle;
+  const frame = ((Math.round(angle) % frames.length) + frames.length) % frames.length;
+  turntable.style.setProperty("--truck-column", (frame % columns) / (columns - 1) * 100 + "%");
+  turntable.style.setProperty("--truck-row", Math.floor(frame / columns) / (rows - 1) * 100 + "%");
+}
+
+showTruckAngle(defaultFrame);
 document.querySelector("[data-inspect]").addEventListener("click", () => truckDialog.showModal());
+
+for (const button of truckDialog.querySelectorAll("[data-turn]")) {
+  button.addEventListener("click", () => showTruckAngle(Math.round(angle) + Number(button.dataset.turn)));
+}
+
+truckDialog.addEventListener("keydown", (event) => {
+  const direction = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+  if (!direction) return;
+  event.preventDefault();
+  showTruckAngle(Math.round(angle) + direction);
+});
+
+turntable.addEventListener("pointerdown", (event) => {
+  if (!event.isPrimary || event.button !== 0) return;
+  turntable.setPointerCapture(event.pointerId);
+  const distancePerFrame = turntable.clientWidth / frames.length;
+  drag = { id: event.pointerId, x: event.clientX, angle, distancePerFrame };
+});
+
+turntable.addEventListener("pointermove", (event) => {
+  if (drag?.id !== event.pointerId) return;
+  showTruckAngle(drag.angle + (event.clientX - drag.x) / drag.distancePerFrame);
+});
+
+turntable.addEventListener("lostpointercapture", () => { drag = null; });
 
 const preview = document.querySelector(".catalog-preview img");
 for (const link of document.querySelectorAll(".project-list a")) {

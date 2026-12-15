@@ -31,6 +31,7 @@
   background: #fcfaf4;
   min-height: var(--case-touch);
   font-size: .9375rem;
+  font-weight: 700;
 }
 
 .case-bar a {
@@ -54,11 +55,9 @@
   color: #1d211b;
 }
 
-.case-back, .case-bar .fuel-score { font-weight: 700; }
 .case-bar [aria-current] {
   border-color: #1d211b;
   background: #e6f24a;
-  font-weight: 700;
   box-shadow: inset 0 -3px currentColor;
 }
 

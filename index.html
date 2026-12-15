@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Маршрут · Портфолио Романа Венского</title>
   <meta name="description" content="Портфолио геймдизайнера и Unity-разработчика Романа Венского. Проект «Бензовоз», разборы работы с ИИ и другие игры.">
-  <link rel="stylesheet" href="sketches.css?v=case-3">
-  <script defer src="sketches.js?v=mobile-2"></script>
+  <link rel="stylesheet" href="sketches.css?v=garage-1">
   <link rel="stylesheet" href="truck-cursor.css?v=mobile-2">
   <script defer src="assets/benzovoz-atlas.js"></script>
+  <script defer src="sketches.js?v=garage-1"></script>
   <script defer src="truck-cursor.js?v=mobile-3"></script>
   <link rel="stylesheet" href="fuel-run.css">
   <script defer src="fuel-score.js"></script>
@@ -45,8 +45,12 @@
           <p class="credit">Геймдизайн, руководство проектом и разработка в Unity</p>
         </div>
         <figure class="hero-media">
-          <img src="assets/benzovoz-cover.png" width="1170" height="2079" alt="Бензовоз на дороге среди препятствий. Постановочный кадр из Unity">
-          <figcaption><button type="button" class="inspect" data-inspect>Рассмотреть бензовоз</button></figcaption>
+          <img src="assets/benzovoz-cover.png" width="1170" height="2079" alt="Оранжевый бензовоз на трассе среди машин и препятствий">
+          <figcaption>
+            <button type="button" class="inspect" data-inspect aria-haspopup="dialog">
+              <span>Рассмотреть бензовоз</span><span class="inspect-angle">360°</span>
+            </button>
+          </figcaption>
         </figure>
       </div>
     </section>
@@ -128,15 +132,19 @@
       <span class="fuel-icon"></span>
       <span class="fuel-label" data-fuel-label></span>
     </div>
-    <dialog class="truck-dialog" aria-labelledby="truck-title">
+    <dialog class="truck-dialog" aria-labelledby="truck-title" aria-describedby="truck-hint">
       <form method="dialog">
-        <h2 id="truck-title">Проект «Бензовоз»</h2>
+        <h2 id="truck-title">Бензовоз · <span class="truck-garage-label">Гараж 360°</span></h2>
         <button value="close" autofocus>Закрыть</button>
       </form>
-      <figure>
-        <div class="truck-sprite" role="img" aria-label="Оранжевый бензовоз из игры, вид сверху под углом"></div>
-        <figcaption>Бензовоз из постановочного кадра Unity</figcaption>
-      </figure>
+      <div class="truck-turntable" data-truck-turntable role="img" aria-label="Модель оранжевого бензовоза из Unity">
+        <div class="truck-sprite" aria-hidden="true"></div>
+      </div>
+      <p id="truck-hint">Потяните модель в сторону или нажмите кнопку поворота.</p>
+      <div class="truck-turn-controls">
+        <button type="button" data-turn="-1" aria-label="Повернуть влево">← Влево</button>
+        <button type="button" data-turn="1" aria-label="Повернуть вправо">Вправо →</button>
+      </div>
     </dialog>
   </main>
 </body>

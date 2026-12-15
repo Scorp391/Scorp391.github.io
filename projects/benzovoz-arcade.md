@@ -15,7 +15,7 @@
 
 <figure class="case-cover case-cover--truck">
   <img src="../assets/benzovoz-cover.png" width="1170" height="2079" alt="Бензовоз на трассе среди машин и препятствий">
-  <figcaption>Постановочный кадр из Unity</figcaption>
+  <figcaption>Бензовоз на трассе · Unity</figcaption>
 </figure>
 
 # Проект «Бензовоз»
