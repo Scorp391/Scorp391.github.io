@@ -25,7 +25,7 @@ const page = `<!doctype html>
   <link rel="stylesheet" href="../sketches.css">
   <link rel="stylesheet" href="../truck-cursor.css?v=mobile-2">
   <script defer src="../assets/benzovoz-atlas.js"></script>
-  <script defer src="../truck-cursor.js?v=mobile-2"></script>
+  <script defer src="../truck-cursor.js?v=mobile-3"></script>
 </head>
 <body>
   <header class="toolbar"><a class="truck-brand" href="../index.html"><span class="truck-dock" aria-hidden="true"><span class="truck-sprite"></span></span><span>← К портфолио</span></a></header>

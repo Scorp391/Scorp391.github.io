@@ -36,7 +36,7 @@
   const flame = effect.querySelector(".truck-flame path");
   const mask = effect.querySelector("mask");
   const controls = "button, summary, [role=button], a.button, a.primary, .route-stops a";
-  const tapControls = `${controls}, a, input, select, textarea, label, [role=link], [contenteditable]:not([contenteditable=false]), video, audio`;
+  const touchControls = `${controls}, a, input, select, textarea, label, [role=link], [contenteditable]:not([contenteditable=false]), video, audio`;
   const main = document.querySelector("main");
   const surfaces = "h1, h2, h3, h4, h5, h6, a, button, video, table";
   const stickyNav = document.querySelector(".route-nav");
@@ -49,8 +49,6 @@
     startSlack: 4,
     stopTolerance: 0.6,
     followGap: 58,
-    tapTravel: 10,
-    tapDuration: 500,
     boostSpeed: 1050,
     boostTurnTime: 65,
     boostIgnitionLead: 85,
@@ -78,7 +76,7 @@
   let position;
   let reportedPosition;
   let touchDriving = false;
-  let tap;
+  let touchId;
   let tracks = [];
   let particles = [];
   let smokeEmitters = [];
@@ -420,7 +418,7 @@
     fuelRun?.dispatchEvent(new CustomEvent("fuel-truck-position", { detail: null }));
     document.body.classList.remove("truck-driving");
     cursor = pointer = space = position = lastTrack = parkedAt = previousTime = undefined;
-    tap = undefined;
+    touchId = undefined;
     touchDriving = false;
     tracks = [];
     particles = [];
@@ -466,32 +464,28 @@
         : fallback;
       position = keepInView(entry);
     }
-    updateDestination(event.target);
+    updateDestination(viaTouch ? null : event.target);
     effect.hidden = false;
     if (!frame) frame = requestAnimationFrame(animate);
   }
 
-  function startTap(event) {
-    if (event.pointerType !== "touch") return;
-    tap = undefined;
-    if (!event.isPrimary || reducedMotion.matches || dialog?.open || event.target.closest(tapControls)) return;
-    tap = { id: event.pointerId, x: event.clientX, y: event.clientY, startedAt: event.timeStamp };
+  function startTouch(event) {
+    touchId = undefined;
+    if (event.touches.length !== 1 || reducedMotion.matches || dialog?.open ||
+      event.target.closest(touchControls)) return;
+    const touch = event.touches[0];
+    touchId = touch.identifier;
+    driveTo(touch, true);
   }
 
-  function cancelMovedTap(event) {
-    if (tap?.id !== event.pointerId) return;
-    if (Math.hypot(event.clientX - tap.x, event.clientY - tap.y) > settings.tapTravel) tap = undefined;
+  function moveTouch(event) {
+    if (touchId === undefined || event.touches.length !== 1 || dialog?.open) return;
+    const touch = event.touches[0];
+    if (touch.identifier === touchId) driveTo(touch, true);
   }
 
-  function finishTap(event) {
-    cancelMovedTap(event);
-    if (tap?.id !== event.pointerId) return;
-    const duration = event.timeStamp - tap.startedAt;
-    tap = undefined;
-    if (duration > settings.tapDuration || reducedMotion.matches || dialog?.open) return;
-    const target = document.elementFromPoint(event.clientX, event.clientY);
-    if (!target || target.closest(tapControls)) return;
-    driveTo(event, true);
+  function endTouch() {
+    touchId = undefined;
   }
 
   function refreshLayout() {
@@ -562,16 +556,14 @@
   }
 
   addEventListener("pointermove", follow, { passive: true });
-  addEventListener("pointerdown", startTap, { passive: true });
-  addEventListener("pointermove", cancelMovedTap, { passive: true });
-  addEventListener("pointerup", finishTap, { passive: true });
-  addEventListener("pointercancel", (event) => {
-    if (tap?.id === event.pointerId) tap = undefined;
-  }, { passive: true });
+  addEventListener("touchstart", startTouch, { passive: true });
+  addEventListener("touchmove", moveTouch, { passive: true });
+  addEventListener("touchend", endTouch, { passive: true });
+  addEventListener("touchcancel", endTouch, { passive: true });
   addEventListener("scroll", syncPageScroll, { passive: true });
   addEventListener("wheel", boostOnWheel, { passive: true });
   addEventListener("resize", () => {
-    if (touchDriving || tap) refreshLayout();
+    if (touchDriving) refreshLayout();
     else reset();
   });
   addEventListener("blur", idleOutside);
