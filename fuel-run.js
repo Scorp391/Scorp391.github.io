@@ -3,7 +3,8 @@
   const object = document.querySelector("[data-fuel-object]");
   const label = object.querySelector("[data-fuel-label]");
   const dialog = document.querySelector(".truck-dialog");
-  const input = matchMedia("(any-pointer: fine) and (prefers-reduced-motion: no-preference)");
+  const input = matchMedia("(any-pointer: fine) and (prefers-reduced-motion: no-preference), (any-pointer: coarse) and (prefers-reduced-motion: no-preference)");
+  const compactInput = matchMedia("(max-width: 720px) and (any-pointer: coarse)");
   const score = document.querySelector("[data-fuel-score]");
   const cargo = document.querySelector("[data-fuel-cargo]");
   const collected = results.querySelector("[data-fuel-collected]");
@@ -17,6 +18,7 @@
     scrollSettle: 150,
     placementRetry: 850,
     gridStep: 24,
+    compactGridStep: 12,
     safetyMargin: 10,
     truckClearance: 76,
     deliveryClearance: 155,
@@ -41,7 +43,7 @@
   }
 
   function updateStatus() {
-    status.textContent = input.matches ? announcement : "Мини-рейс доступен при управлении мышью.";
+    status.textContent = input.matches ? announcement : "Мини-рейс доступен с мышью или касанием, когда разрешена анимация.";
   }
 
   function updateScore() {
@@ -77,8 +79,9 @@
 
     const fromPickup = pickupLocation && viewportPoint(pickupLocation);
     const candidates = [];
-    for (let y = halfHeight; y <= height - halfHeight; y += config.gridStep) {
-      for (let x = halfWidth; x <= width - halfWidth; x += config.gridStep) {
+    const step = compactInput.matches ? config.compactGridStep : config.gridStep;
+    for (let y = halfHeight; y <= height - halfHeight; y += step) {
+      for (let x = halfWidth; x <= width - halfWidth; x += step) {
         const point = { x, y };
         if (!fits(point) || (truck && distanceSquared(point, truck) < config.truckClearance ** 2)) continue;
         if (fromPickup && distanceSquared(point, fromPickup) < config.minimumDeliveryClearance ** 2) continue;

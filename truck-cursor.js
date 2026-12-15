@@ -36,6 +36,7 @@
   const flame = effect.querySelector(".truck-flame path");
   const mask = effect.querySelector("mask");
   const controls = "button, summary, [role=button], a.button, a.primary, .route-stops a";
+  const tapControls = `${controls}, a, input, select, textarea, label, [role=link], [contenteditable]:not([contenteditable=false]), video, audio`;
   const surfaces = "header, nav, main :is(h1, h2, h3, h4, h5, h6, button, video, table), main a:not(:has(img))";
   const stickyNav = document.querySelector(".route-nav");
   const dialog = document.querySelector(".truck-dialog");
@@ -47,6 +48,8 @@
     startSlack: 4,
     stopTolerance: 0.6,
     followGap: 58,
+    tapTravel: 10,
+    tapDuration: 500,
     boostSpeed: 1050,
     boostTurnTime: 65,
     boostIgnitionLead: 85,
@@ -73,6 +76,8 @@
   let space;
   let position;
   let reportedPosition;
+  let touchDriving = false;
+  let tap;
   let tracks = [];
   let particles = [];
   let smokeEmitters = [];
@@ -349,7 +354,7 @@
     const throttle = firing ? boostPower : 0;
     const fuelTarget = targetedFuel();
     const target = fuelTarget || cursor;
-    const gap = parkedAt || idling || firing || fuelTarget ? 0 : settings.followGap * space.scale;
+    const gap = touchDriving || parkedAt || idling || firing || fuelTarget ? 0 : settings.followGap * space.scale;
     const dx = target.x - position.x;
     const dy = target.y - position.y;
     const distance = Math.hypot(dx, dy);
@@ -405,6 +410,8 @@
     fuelRun?.dispatchEvent(new CustomEvent("fuel-truck-position", { detail: null }));
     document.body.classList.remove("truck-driving");
     cursor = pointer = space = position = lastTrack = parkedAt = previousTime = undefined;
+    tap = undefined;
+    touchDriving = false;
     tracks = [];
     particles = [];
     idling = false;
@@ -419,10 +426,15 @@
 
   function follow(event) {
     if (!enabled.matches || event.pointerType !== "mouse" || event.buttons || dialog?.open) return;
+    driveTo(event, false);
+  }
+
+  function driveTo(event, viaTouch) {
     if (idling) {
       idling = false;
       smokeEmitters = [];
     }
+    touchDriving = viaTouch;
     pointer = { x: event.clientX, y: event.clientY };
     if (!space) {
       lastScrollY = scrollY;
@@ -434,14 +446,38 @@
         context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
       }
       const dock = document.querySelector(".truck-dock")?.getBoundingClientRect();
+      const fallback = viaTouch ? { x: pointer.x, y: 0 } : pointer;
       const entry = dock && dock.bottom > 0 && dock.top < space.height
         ? { x: dock.x + dock.width / 2, y: dock.y + dock.height / 2 }
-        : pointer;
+        : fallback;
       position = keepInView(entry);
     }
     updateDestination(event.target);
     effect.hidden = false;
     if (!frame) frame = requestAnimationFrame(animate);
+  }
+
+  function startTap(event) {
+    if (event.pointerType !== "touch") return;
+    tap = undefined;
+    if (!event.isPrimary || !enabled.matches || dialog?.open || event.target.closest(tapControls)) return;
+    tap = { id: event.pointerId, x: event.clientX, y: event.clientY, startedAt: event.timeStamp };
+  }
+
+  function cancelMovedTap(event) {
+    if (tap?.id !== event.pointerId) return;
+    if (Math.hypot(event.clientX - tap.x, event.clientY - tap.y) > settings.tapTravel) tap = undefined;
+  }
+
+  function finishTap(event) {
+    cancelMovedTap(event);
+    if (tap?.id !== event.pointerId) return;
+    const duration = event.timeStamp - tap.startedAt;
+    tap = undefined;
+    if (duration > settings.tapDuration || !enabled.matches || dialog?.open) return;
+    const target = document.elementFromPoint(event.clientX, event.clientY);
+    if (!target || target.closest(tapControls)) return;
+    driveTo(event, true);
   }
 
   function refreshLayout() {
@@ -461,7 +497,7 @@
 
   function boostOnWheel(event) {
     if (event.ctrlKey || !event.deltaY || !enabled.matches || dialog?.open) return;
-    if (!space || idling) {
+    if (!space || idling || touchDriving) {
       const { clientX, clientY, target } = event;
       follow({ clientX, clientY, target, pointerType: "mouse" });
     }
@@ -512,8 +548,11 @@
   }
 
   addEventListener("pointermove", follow, { passive: true });
-  addEventListener("pointerdown", (event) => {
-    if (event.pointerType === "touch") reset();
+  addEventListener("pointerdown", startTap, { passive: true });
+  addEventListener("pointermove", cancelMovedTap, { passive: true });
+  addEventListener("pointerup", finishTap, { passive: true });
+  addEventListener("pointercancel", (event) => {
+    if (tap?.id === event.pointerId) tap = undefined;
   }, { passive: true });
   addEventListener("scroll", syncPageScroll, { passive: true });
   addEventListener("wheel", boostOnWheel, { passive: true });
