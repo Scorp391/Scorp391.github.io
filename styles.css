@@ -38,7 +38,7 @@ img { display: block; max-width: 100%; }
   transform: translateY(-180%);
 }
 
-.skip-link:focus { transform: none; }
+.skip-link:focus { z-index: 9; transform: none; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
 .detail-copy { min-width: 0; }
 .site-header { border-bottom: 1px solid var(--line); }
