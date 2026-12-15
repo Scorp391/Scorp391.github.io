@@ -1,17 +1,30 @@
+  <nav class="case-bar route-nav" aria-label="Навигация по кейсу">
+    <div class="case-bar-inner">
+      <a class="case-back" href="../index.html#projects" data-case-back>Назад</a>
+      <details class="case-toc" open>
+        <summary>В этом кейсе</summary>
+<ul>
+    <li><a href="#handling">Управление грузовиком</a></li>
+    <li><a href="#level-generation">Генератор рейса 2‑1</a></li>
+    <li><a href="benzovoz-arcade.html#showcase">Геймплей</a></li>
+  </ul>
+      </details>
+      <a class="fuel-score" href="../index.html#results"><span>Очки <strong data-fuel-score>0</strong></span></a>
+    </div>
+  </nav>
+
+<figure class="case-cover case-cover--truck">
+  <img src="../assets/benzovoz-cover.png" width="1170" height="2079" alt="Бензовоз на трассе среди машин и препятствий">
+  <figcaption>Постановочный кадр из Unity</figcaption>
+</figure>
+
 # Проект «Бензовоз»
 
 Мобильная аркада на Unity для Android. Игрок ведёт тяжёлый грузовик через трафик и препятствия, чтобы доставить топливо и вернуть свет в посёлок.
 
 **Моя роль** — руководитель проекта, геймдизайнер и Unity-разработчик.\
 **Стадия** — рабочий прототип.
-<nav class="case-toc" aria-label="Оглавление кейса">
-  <h2>В этом кейсе</h2>
-  <ul>
-    <li><a href="#handling">Управление грузовиком</a></li>
-    <li><a href="#level-generation">Генератор рейса 2‑1</a></li>
-    <li><a href="benzovoz-arcade.html#showcase">Геймплей</a></li>
-  </ul>
-</nav>
+
 
 
 ## Управление грузовиком {#handling}

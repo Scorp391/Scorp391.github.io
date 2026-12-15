@@ -6,27 +6,40 @@
   <meta name="description" content="Как Роман Венский и Codex сделали интерактивное портфолио «Маршрут» с бензовозом из Unity и мини-рейсом в браузере.">
   <title>Портфолио «Маршрут» · Роман Венский</title>
   <link rel="stylesheet" href="../sketches.css">
-  <link rel="stylesheet" href="../case-nav.css">
+  <link rel="stylesheet" href="../case-nav.css?v=2">
+  <link rel="stylesheet" href="../fuel-run.css">
+  <script defer src="../fuel-score.js"></script>
+  <script defer src="../case-nav.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">К содержанию</a>
   <header class="toolbar">
-    <a href="../index.html#projects">К проектам</a>
+    <a href="../index.html">Маршрут · портфолио</a>
   </header>
-  <main class="frame" id="main">
-    <article class="case-draft">
-      <h1>Портфолио «Маршрут»</h1>
-      <p>Я спроектировал портфолио с мини-рейсом, который знакомит посетителя с главным проектом. Бензовоз из моей игры едет по странице, подбирает канистру и доставляет её на АЗС. С Codex мы прошли путь от эскизов до публикации на GitHub Pages.</p>
-
-      <nav class="case-toc" aria-label="Оглавление кейса">
-        <h2>В этом кейсе</h2>
-        <ul>
+  <nav class="case-bar route-nav" aria-label="Навигация по кейсу">
+    <div class="case-bar-inner">
+      <a class="case-back" href="../index.html#projects" data-case-back>Назад</a>
+      <details class="case-toc" open>
+        <summary>В этом кейсе</summary>
+<ul>
           <li><a href="#layout">Концепция сайта</a></li>
           <li><a href="#prototype">Материалы и прототипы</a></li>
           <li><a href="#iteration">Что изменили после тестов</a></li>
           <li><a href="#delivery">Результат</a></li>
         </ul>
-      </nav>
+      </details>
+      <a class="fuel-score" href="../index.html#results"><span>Очки <strong data-fuel-score>0</strong></span></a>
+    </div>
+  </nav>
+  <main class="frame" id="main">
+    <article class="case-draft">
+      <figure class="case-cover">
+        <img src="../assets/portfolio-truck-motion.png" width="1440" height="920" alt="Бензовоз едет по жёлтому полю портфолио «Маршрут»">
+        <figcaption>Бензовоз на главной странице</figcaption>
+      </figure>
+      <h1>Портфолио «Маршрут»</h1>
+      <p>Я спроектировал портфолио с мини-рейсом, который знакомит посетителя с главным проектом. Бензовоз из моей игры едет по странице, подбирает канистру и доставляет её на АЗС. С Codex мы прошли путь от эскизов до публикации на GitHub Pages.</p>
+
 
       <section aria-labelledby="layout">
         <h2 id="layout">Концепция сайта</h2>

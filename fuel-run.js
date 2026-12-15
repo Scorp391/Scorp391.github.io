@@ -6,7 +6,7 @@
   const input = matchMedia("(any-pointer: fine), (any-pointer: coarse)");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const compactInput = matchMedia("(max-width: 720px) and (any-pointer: coarse)");
-  const score = document.querySelector("[data-fuel-score]");
+  const fuelRun = window.portfolioFuelRun;
   const cargo = document.querySelector("[data-fuel-cargo]");
   const collected = results.querySelector("[data-fuel-collected]");
   const delivered = results.querySelector("[data-fuel-delivered]");
@@ -29,7 +29,7 @@
     can: { label: "Канистра", hitRadius: 29 },
     station: { label: "АЗС", hitRadius: 34 },
   };
-  const counts = { collected: 0, delivered: 0 };
+  let counts = fuelRun.read();
   let kind = "can";
   let readyAt;
   let wakeTimer;
@@ -55,7 +55,7 @@
     collected.textContent = counts.collected;
     delivered.textContent = counts.delivered;
     total.textContent = counts.delivered;
-    score.textContent = counts.delivered;
+    fuelRun.save(counts);
     cargo.hidden = counts.collected === counts.delivered;
   }
 
@@ -180,10 +180,25 @@
   });
 
   function start() {
-    readyAt = performance.now() + randomBetween(config.startDelay);
+    const carrying = counts.collected > counts.delivered;
+    kind = carrying ? "station" : "can";
+    location = null;
+    pickupLocation = null;
+    truck = null;
+    readyAt = performance.now() + (carrying ? 0 : randomBetween(config.startDelay));
+    announcement = carrying ? "Канистра на борту. Ищем место для АЗС." : "Ожидаем первую канистру.";
+    updateScore();
     updateStatus();
     showWhenReady();
   }
+
+  addEventListener("pageshow", (event) => {
+    if (!event.persisted) return;
+    const saved = fuelRun.read();
+    if (saved.collected === counts.collected && saved.delivered === counts.delivered) return;
+    counts = saved;
+    start();
+  });
 
   if (document.readyState === "complete") start();
   else addEventListener("load", start, { once: true });

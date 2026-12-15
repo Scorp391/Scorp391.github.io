@@ -14,7 +14,10 @@ const parser = new Marked({
     },
   },
 });
-const body = parser.parse(markdown);
+const content = parser.parse(markdown);
+const navigation = content.match(/<nav class="case-bar route-nav"[\s\S]*?<\/nav>/)?.[0];
+if (!navigation) throw new Error("Missing case navigation in Markdown");
+const body = content.replace(navigation, "").trimStart();
 const page = `<!doctype html>
 <!-- Generated from benzovoz-arcade.md by render-case.cjs. -->
 <html lang="ru">
@@ -23,13 +26,17 @@ const page = `<!doctype html>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Проект «Бензовоз» · Роман Венский</title>
   <link rel="stylesheet" href="../sketches.css">
-  <link rel="stylesheet" href="../case-nav.css">
+  <link rel="stylesheet" href="../case-nav.css?v=2">
+  <link rel="stylesheet" href="../fuel-run.css">
+  <script defer src="../fuel-score.js"></script>
+  <script defer src="../case-nav.js"></script>
   <link rel="stylesheet" href="../truck-cursor.css?v=mobile-2">
   <script defer src="../assets/benzovoz-atlas.js"></script>
   <script defer src="../truck-cursor.js?v=mobile-3"></script>
 </head>
 <body>
-  <header class="toolbar"><a class="truck-brand" href="../index.html"><span class="truck-dock" aria-hidden="true"><span class="truck-sprite"></span></span><span>← К портфолио</span></a></header>
+  <header class="toolbar"><a class="truck-brand" href="../index.html"><span class="truck-dock" aria-hidden="true"><span class="truck-sprite"></span></span><span>Маршрут · портфолио</span></a></header>
+${navigation}
   <main class="frame" id="main">
     <article class="case-draft">
 ${body}    </article>

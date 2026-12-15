@@ -7,7 +7,10 @@
   <meta name="theme-color" content="#f4f1e8">
   <title>Дыхание · Роман Венский</title>
   <link rel="stylesheet" href="../styles.css">
-  <link rel="stylesheet" href="../case-nav.css">
+  <link rel="stylesheet" href="../case-nav.css?v=2">
+  <link rel="stylesheet" href="../fuel-run.css">
+  <script defer src="../fuel-score.js"></script>
+  <script defer src="../case-nav.js"></script>
   <link rel="stylesheet" href="../truck-cursor.css?v=mobile-2">
   <script defer src="../assets/benzovoz-atlas.js"></script>
   <script defer src="../truck-cursor.js?v=mobile-3"></script>
@@ -17,32 +20,37 @@
   <header class="site-header">
     <div class="wrap bar">
       <a class="brand" href="../index.html"><span class="truck-dock" aria-hidden="true"><span class="truck-sprite"></span></span>Роман Венский</a>
-      <nav aria-label="Основное меню"><a class="nav-link" href="../index.html">Портфолио</a></nav>
     </div>
   </header>
+  <nav class="case-bar route-nav" aria-label="Навигация по кейсу">
+    <div class="case-bar-inner">
+      <a class="case-back" href="../index.html#projects" data-case-back>Назад</a>
+      <details class="case-toc" open>
+        <summary>В этом кейсе</summary>
+<ul>
+        <li><a href="#practice">Сценарий практики</a></li>
+        <li><a href="#process-title">Разработка и проверка</a></li>
+      </ul>
+      </details>
+      <a class="fuel-score" href="../index.html#results"><span>Очки <strong data-fuel-score>0</strong></span></a>
+    </div>
+  </nav>
   <main id="main" class="wrap case">
-    <div class="detail">
+    <div class="detail case-intro">
+      <figure class="detail-image case-cover">
+        <a class="screenshot-link" href="../assets/breathing-session.png" aria-label="Открыть скриншот практики в полном размере">
+          <img src="../assets/breathing-session.png" width="540" height="960" alt="Экран активной практики с анимированным кругом, названием фазы и таймером">
+        </a>
+        <figcaption>Активная практика · кадр из Unity</figcaption>
+      </figure>
       <div class="detail-copy">
         <div class="card-meta"><span>Unity · Android</span><span class="status">Тестовая версия</span></div>
         <h1>Дыхание</h1>
         <p class="lead">Приложение для дыхательных практик. Пользователь выбирает программу и следит за её ритмом по анимации круга, таймеру и звуковым подсказкам.</p>
         <a class="button" href="#practice">Посмотреть сценарий</a>
       </div>
-      <figure class="detail-image detail-image--app">
-        <a class="screenshot-link" href="../assets/breathing-session.png" aria-label="Открыть скриншот практики в полном размере">
-          <img src="../assets/breathing-session.png" width="540" height="960" alt="Экран активной практики с анимированным кругом, названием фазы и таймером">
-        </a>
-        <figcaption>Активная практика · кадр из Unity</figcaption>
-      </figure>
     </div>
 
-    <nav class="case-toc" aria-label="Оглавление кейса">
-      <h2>В этом кейсе</h2>
-      <ul>
-        <li><a href="#practice">Сценарий практики</a></li>
-        <li><a href="#process-title">Разработка и проверка</a></li>
-      </ul>
-    </nav>
 
     <section id="practice" class="case-section" aria-labelledby="practice-title">
       <h2 id="practice-title">От выбора программы до результата</h2>
