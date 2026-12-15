@@ -23,6 +23,7 @@ const page = `<!doctype html>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Проект «Бензовоз» · Роман Венский</title>
   <link rel="stylesheet" href="../sketches.css">
+  <link rel="stylesheet" href="../case-nav.css">
   <link rel="stylesheet" href="../truck-cursor.css?v=mobile-2">
   <script defer src="../assets/benzovoz-atlas.js"></script>
   <script defer src="../truck-cursor.js?v=mobile-3"></script>

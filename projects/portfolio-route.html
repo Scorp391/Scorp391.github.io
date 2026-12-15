@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Как Роман Венский и Codex сделали интерактивное портфолио «Маршрут» с бензовозом из Unity и мини-рейсом в браузере.">
+  <title>Портфолио «Маршрут» · Роман Венский</title>
+  <link rel="stylesheet" href="../sketches.css">
+  <link rel="stylesheet" href="../case-nav.css">
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="toolbar">
+    <a href="../index.html#projects">К проектам</a>
+  </header>
+  <main class="frame" id="main">
+    <article class="case-draft">
+      <h1>Портфолио «Маршрут»</h1>
+      <p>Я спроектировал портфолио с мини-рейсом, который знакомит посетителя с главным проектом. Бензовоз из моей игры едет по странице, подбирает канистру и доставляет её на АЗС. С Codex мы прошли путь от эскизов до публикации на GitHub Pages.</p>
+
+      <nav class="case-toc" aria-label="Оглавление кейса">
+        <h2>В этом кейсе</h2>
+        <ul>
+          <li><a href="#layout">Концепция сайта</a></li>
+          <li><a href="#prototype">Материалы и прототипы</a></li>
+          <li><a href="#iteration">Что изменили после тестов</a></li>
+          <li><a href="#delivery">Результат</a></li>
+        </ul>
+      </nav>
+
+      <section aria-labelledby="layout">
+        <h2 id="layout">Концепция сайта</h2>
+        <p>Я хотел, чтобы рекрутер быстро нашёл кейсы и мог попробовать мою работу прямо в браузере. Бензовоз стал связующим элементом между сайтом и игрой. По моей идее Codex собрал задание для тестового эскиза, варианты главной и переходы к уже готовым кейсам.</p>
+        <p>Сначала машина ездила вверх и вниз по извилистой дороге справа. Затем я предложил убрать отдельную трассу и дать бензовозу ездить по странице за курсором. Так он стал частью взаимодействия с сайтом.</p>
+        <div class="case-evidence">
+          <figure>
+            <a href="../assets/portfolio-route-sketch.png"><img src="../assets/portfolio-route-sketch.png" width="1440" height="900" alt="Ранний эскиз главной с извилистой дорогой справа от портфолио" loading="lazy"></a>
+            <figcaption>Первый эскиз с отдельной дорогой</figcaption>
+          </figure>
+          <figure>
+            <a href="../assets/portfolio-truck-motion.png"><img src="../assets/portfolio-truck-motion.png" width="1440" height="920" alt="Маленький бензовоз едет по жёлтой области сайта рядом с заголовком" loading="lazy"></a>
+            <figcaption>Бензовоз стал ездить по самой странице</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section aria-labelledby="prototype">
+        <h2 id="prototype">Материалы и прототипы</h2>
+        <ol class="case-points">
+          <li><strong>Модель из Unity.</strong> Взяли постановочный кадр и оригинальный бензовоз из игры. Codex подготовил восемь референсов для пробы в AutoSprite. В полученном варианте потерялся силуэт грузовика, и для сайта мы собрали собственный PNG-атлас из 16 ракурсов Unity.</li>
+          <li><strong>Движение и эффекты.</strong> Я задавал, как грузовик должен разгоняться, поворачивать и останавливаться. Codex связал выбор ракурса с направлением движения и привязал выхлоп к трубам. В тестовой копии проверили все 16 направлений и затухание следов шин.</li>
+          <li><strong>Мини-рейс.</strong> Я предложил собирать канистры и доставлять их на АЗС. Codex связал появление канистры с полной загрузкой страницы и настроил счёт. За доставку засчитывается одно очко.</li>
+        </ol>
+        <p class="case-section-link"><a href="../assets/benzovoz-atlas.png">Посмотреть рабочий атлас из Unity</a></p>
+      </section>
+
+      <section aria-labelledby="iteration">
+        <h2 id="iteration">Что изменили после тестов</h2>
+        <ul class="case-points">
+          <li><strong>Объезд блоков.</strong> Между крупными блоками машина застревала. Разрешили ей свободно ехать поверх страницы и парковаться рядом с кнопками. Клики проходят сквозь спрайт, а следы видны поверх изображений и постепенно исчезают.</li>
+          <li><strong>Водитель с репликами.</strong> Во время пробы реплика пропадала при первом движении мыши. На телефоне облачко могло бы мешать чтению и касаниям. Я отложил эту механику после теста.</li>
+          <li><strong>Первое касание.</strong> На Redmi машина не появлялась. Добавили временную диагностику и проверили удержание и свайп в Chrome. В опубликованной версии бензовоз появляется уже при касании, а свайп сохраняет прокрутку.</li>
+        </ul>
+        <div class="case-evidence">
+          <figure>
+            <a href="../assets/portfolio-driver-prototype.png"><img src="../assets/portfolio-driver-prototype.png" width="1440" height="900" alt="Тестовый вариант главной с портретом водителя и облачком реплики" loading="lazy"></a>
+            <figcaption>Водитель с репликой в тестовой копии</figcaption>
+          </figure>
+          <figure class="portrait">
+            <a href="../assets/portfolio-mobile-delivery.png"><img src="../assets/portfolio-mobile-delivery.png" width="390" height="844" alt="Бензовоз с канистрой и АЗС на мобильной версии сайта" loading="lazy"></a>
+            <figcaption>Проверка мини-рейса в мобильной эмуляции Chrome</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section aria-labelledby="delivery">
+        <h2 id="delivery">Результат</h2>
+        <p>На опубликованной главной бензовоз управляется мышью или касанием. Первая канистра может появиться через 15–30 секунд после загрузки. Счёт в навигации ведёт к результатам рейса. В мобильной эмуляции проверили полный цикл от первого касания до доставки.</p>
+        <figure>
+          <a href="../assets/portfolio-fuel-results.png"><img src="../assets/portfolio-fuel-results.png" width="1440" height="900" alt="Итог контрольного рейса: собрана одна канистра, выполнена одна доставка, начислено одно очко" loading="lazy"></a>
+          <figcaption>Контрольный рейс в тестовой копии · одна канистра, одна доставка, одно очко</figcaption>
+        </figure>
+        <p class="case-section-link"><a class="primary" href="../index.html#benzovoz">Попробовать мини-рейс</a></p>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

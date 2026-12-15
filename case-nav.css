@@ -1,0 +1,69 @@
+:root {
+  --case-space: var(--unit, var(--space, 8px));
+  --case-touch: var(--touch, var(--target, 44px));
+}
+
+.case-toc {
+  max-width: 48rem;
+  padding: calc(2 * var(--case-space));
+  border: 1px solid var(--line);
+  background: var(--surface, #fcfaf4);
+}
+
+.case-toc h2,
+.case-draft .case-toc h2 {
+  margin: 0 0 var(--case-space);
+  padding: 0;
+  border: 0;
+  font: 700 1.125rem/1.3 "Segoe UI", system-ui, sans-serif;
+  letter-spacing: 0;
+}
+
+.case-toc ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 calc(3 * var(--case-space));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.case-toc a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--case-touch);
+  padding-block: calc(.5 * var(--case-space));
+  text-underline-offset: .2em;
+}
+
+.case-draft .case-toc { margin-block: calc(3 * var(--case-space)); }
+
+.case-draft .case-evidence {
+  display: grid;
+  gap: calc(2 * var(--case-space));
+  align-items: start;
+  margin-block: calc(2 * var(--case-space));
+}
+
+.case-evidence figure { min-width: 0; }
+
+.case-evidence .portrait {
+  justify-self: center;
+  max-width: 20rem;
+  width: 100%;
+}
+
+.case-evidence img { width: 100%; }
+
+.case-points {
+  display: grid;
+  gap: var(--case-space);
+  padding-inline-start: calc(3 * var(--case-space));
+  line-height: 1.6;
+}
+
+.case-draft .case-section-link { margin-block-start: calc(2 * var(--case-space)); }
+
+@media (min-width: 46rem) {
+  .case-draft .case-evidence { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

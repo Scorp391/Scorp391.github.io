@@ -7,6 +7,7 @@
   <meta name="theme-color" content="#f4f1e8">
   <title>Дыхание · Роман Венский</title>
   <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../case-nav.css">
   <link rel="stylesheet" href="../truck-cursor.css?v=mobile-2">
   <script defer src="../assets/benzovoz-atlas.js"></script>
   <script defer src="../truck-cursor.js?v=mobile-3"></script>
@@ -34,6 +35,14 @@
         <figcaption>Активная практика · кадр из Unity</figcaption>
       </figure>
     </div>
+
+    <nav class="case-toc" aria-label="Оглавление кейса">
+      <h2>В этом кейсе</h2>
+      <ul>
+        <li><a href="#practice">Сценарий практики</a></li>
+        <li><a href="#process-title">Разработка и проверка</a></li>
+      </ul>
+    </nav>
 
     <section id="practice" class="case-section" aria-labelledby="practice-title">
       <h2 id="practice-title">От выбора программы до результата</h2>
@@ -71,7 +80,11 @@
 
     <section class="case-section" aria-labelledby="process-title">
       <h2 id="process-title">Как я работал над приложением</h2>
-      <p>Разделил выбор, подготовку, практику и результат на отдельные экраны. Описание и настройки ритма задаются для каждой программы, а запуск, пауза и учёт времени работают через общий механизм сеанса. В Unity Play Mode проверял, что пауза останавливает таймер, а итог записывается в историю один раз даже при повторной остановке.</p>
+      <ol class="case-points">
+        <li><strong>Сценарий.</strong> Разделил выбор, подготовку, практику и результат на отдельные экраны.</li>
+        <li><strong>Настройка.</strong> Задавал описание и ритм для каждой программы. Запуск, паузу и учёт времени вынес в общий механизм сеанса.</li>
+        <li><strong>Проверка.</strong> В Unity Play Mode проверял, что пауза останавливает таймер, а итог записывается в историю один раз даже при повторной остановке.</li>
+      </ol>
     </section>
   </main>
 </body>

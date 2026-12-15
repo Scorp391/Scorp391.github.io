@@ -7,6 +7,7 @@
   <meta name="theme-color" content="#f4f1e8">
   <title>RoboCode · Роман Венский</title>
   <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../case-nav.css">
   <link rel="stylesheet" href="../truck-cursor.css?v=mobile-2">
   <script defer src="../assets/benzovoz-atlas.js"></script>
   <script defer src="../truck-cursor.js?v=mobile-3"></script>
@@ -34,6 +35,15 @@
         <figcaption>Редактор программы и прогноз маршрута в Unity</figcaption>
       </figure>
     </div>
+
+    <nav class="case-toc" aria-label="Оглавление кейса">
+      <h2>В этом кейсе</h2>
+      <ul>
+        <li><a href="#lesson">От команды до результата</a></li>
+        <li><a href="#comparison-title">Два решения одного маршрута</a></li>
+        <li><a href="#process-title">Разработка и проверка</a></li>
+      </ul>
+    </nav>
 
     <section id="lesson" class="case-section" aria-labelledby="lesson-title">
       <h2 id="lesson-title">От команды до результата</h2>
@@ -78,7 +88,11 @@
 
     <section class="case-section" aria-labelledby="process-title">
       <h2 id="process-title">Как я работал над игрой</h2>
-      <p>Сначала собрал клеточное поле и исполнитель команд. Затем добавил задания, в которых команды появляются постепенно, а поверх того же исполнителя сделал блочный редактор, прогноз пути и пошаговый запуск. В Unity Play Mode проверял прохождение заданий, остановку у препятствий и читаемость редактора на разных размерах экрана.</p>
+      <ol class="case-points">
+        <li><strong>Основа.</strong> Собрал клеточное поле и исполнитель команд.</li>
+        <li><strong>Задания.</strong> Вводил команды постепенно. Добавил блочный редактор, прогноз пути и пошаговый запуск поверх того же исполнителя.</li>
+        <li><strong>Проверка.</strong> В Unity Play Mode проверял прохождение, остановку у препятствий и читаемость редактора на разных размерах экрана.</li>
+      </ol>
     </section>
   </main>
 </body>
