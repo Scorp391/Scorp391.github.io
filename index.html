@@ -5,6 +5,76 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Маршрут · Портфолио Романа Венского</title>
   <meta name="description" content="Портфолио геймдизайнера и Unity-разработчика Романа Венского. Проект «Бензовоз», разборы работы с ИИ и другие игры.">
+  <script>
+    // Temporary, local-only diagnostics for the Android tap report.
+    (function () {
+      if (!/(?:^|[?&])truck-check=1(?:&|$)/.test(location.search)) return;
+      var panel;
+      var events = [];
+      var lastError = "";
+      var asset = "проверяется";
+      var refreshTimer;
+
+      function visible(element) {
+        return element && element.getClientRects().length > 0 &&
+          getComputedStyle(element).visibility !== "hidden";
+      }
+
+      function refresh() {
+        if (!panel) return;
+        var dock = document.querySelector(".truck-dock .truck-sprite");
+        var truck = document.querySelector(".truck-effect");
+        var marker = document.querySelector(".truck-marker");
+        var engine = /(?:Chrome|Chromium)\/(\d+)/.exec(navigator.userAgent);
+        var sprite = marker && marker.querySelector(".truck-sprite");
+        var frame = marker && marker.getAttribute("data-direction");
+        var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        panel.textContent = [
+          "Проверка бензовоза · коснись жёлтого фона",
+          "Chrome: " + (engine ? engine[1] : "?") + " · экран: " + innerWidth + "×" + innerHeight,
+          "Касания: " + (navigator.maxTouchPoints || 0) + " · уменьшение движения: " + (reduced ? "да" : "нет"),
+          "Атлас: " + asset + " · данные: " + (window.benzovozAtlas ? "да" : "нет") +
+            " · шапка: " + (visible(dock) ? Math.round(dock.getBoundingClientRect().width) + " px" : "скрыта"),
+          "События: " + (events.join(" → ") || "ожидание"),
+          "Грузовик: " + (visible(truck) ? "виден" : truck ? "скрыт" : "слой отсутствует") +
+            " · кадр: " + (frame || "—") + " · спрайт: " +
+            (sprite && getComputedStyle(sprite).backgroundImage !== "none" ? "да" : "нет"),
+          "Ошибка: " + (lastError || "—"),
+        ].join("\n");
+      }
+
+      function record(event) {
+        var label = event.type;
+        if (event.pointerType) {
+          label = label.replace("pointer", "") + "/" + event.pointerType + (event.isPrimary ? "" : "*");
+        }
+        events.push(label);
+        if (events.length > 5) events.shift();
+        clearTimeout(refreshTimer);
+        refreshTimer = setTimeout(refresh, 160);
+      }
+
+      ["touchstart", "touchend", "pointerdown", "pointerup", "pointercancel", "click"].forEach(function (name) {
+        window.addEventListener(name, record, { capture: true, passive: true });
+      });
+      window.addEventListener("error", function (event) {
+        lastError = (event.message || "ресурс: " + (event.target.tagName || "?")).slice(0, 180);
+        refresh();
+      }, true);
+      window.addEventListener("resize", refresh);
+      window.addEventListener("DOMContentLoaded", function () {
+        panel = document.createElement("pre");
+        panel.id = "truck-check";
+        panel.style.cssText = "position:fixed;z-index:99;inset:auto 6px 6px;margin:0;padding:8px;background:#151610;color:#fff;border:1px solid #fff;font:12px/1.35 monospace;white-space:pre-wrap;overflow-wrap:anywhere;pointer-events:none";
+        document.body.appendChild(panel);
+        var image = new Image();
+        image.onload = function () { asset = image.naturalWidth + " px"; refresh(); };
+        image.onerror = function () { asset = "ошибка загрузки"; refresh(); };
+        image.src = "assets/benzovoz-atlas.png";
+        refresh();
+      });
+    })();
+  </script>
   <link rel="stylesheet" href="sketches.css">
   <script defer src="sketches.js?v=mobile-2"></script>
   <link rel="stylesheet" href="truck-cursor.css?v=mobile-2">
