@@ -25,6 +25,10 @@
 **Моя роль** — руководитель проекта, геймдизайнер и Unity-разработчик.\
 **Стадия** — рабочий прототип.
 
+<div class="case-video-actions">
+  <a class="case-video-button" href="../assets/benzovoz-showcase.mp4" data-case-video="Бензовоз · геймплей"><span aria-hidden="true">▶</span> Смотреть видео</a>
+</div>
+
 
 
 ## Управление грузовиком {#handling}

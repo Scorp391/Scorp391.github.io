@@ -11,6 +11,8 @@
   <link rel="stylesheet" href="../fuel-run.css">
   <script defer src="../fuel-score.js"></script>
   <script defer src="../case-nav.js"></script>
+  <link rel="stylesheet" href="../case-video.css">
+  <script defer src="../case-video.js"></script>
   <link rel="stylesheet" href="../truck-cursor.css?v=mobile-2">
   <script defer src="../assets/benzovoz-atlas.js"></script>
   <script defer src="../truck-cursor.js?v=mobile-3"></script>
@@ -52,7 +54,9 @@
         <p class="lead">Мобильная аркада о доставке топлива. Игрок ведёт тяжёлую машину по трассе с трафиком и препятствиями. Если груз доезжает до посёлка, в домах загорается свет.</p>
         <p><strong>Моя роль</strong> — руководитель проекта, геймдизайнер и Unity-разработчик.</p>
         <a class="button" href="#ai-examples">Примеры работы с ИИ</a>
-        <a class="nav-link media-link" href="#showcase">Смотреть геймплей</a>
+        <div class="case-video-actions">
+          <a class="case-video-button" href="../assets/benzovoz-showcase.mp4" data-case-video="Бензовоз · геймплей"><span aria-hidden="true">▶</span> Смотреть видео</a>
+        </div>
       </div>
     </div>
 
@@ -180,16 +184,12 @@
       </div>
     </section>
 
-    <section id="showcase" class="case-section showcase" aria-labelledby="showcase-title">
-      <div>
-        <h2 id="showcase-title">Геймплей</h2>
-        <p>В ролике показаны выезд из города, дрифт и дорожные эпизоды из рабочего прототипа.</p>
-        <a class="nav-link media-link" href="../assets/benzovoz-showcase.mp4">Открыть видео отдельно</a>
+    <section id="showcase" class="case-section" aria-labelledby="showcase-title">
+      <h2 id="showcase-title">Геймплей</h2>
+      <p>В ролике показаны выезд из города, дрифт и дорожные эпизоды из рабочего прототипа.</p>
+      <div class="case-video-actions">
+        <a class="case-video-button" href="../assets/benzovoz-showcase.mp4" data-case-video="Бензовоз · геймплей"><span aria-hidden="true">▶</span> Смотреть видео</a>
       </div>
-      <video controls playsinline preload="none" poster="../assets/benzovoz-overpass.jpg" aria-label="Проект «Бензовоз»: демонстрация геймплея">
-        <source src="../assets/benzovoz-showcase.mp4" type="video/mp4">
-        <a href="../assets/benzovoz-showcase.mp4">Открыть видео в формате MP4</a>
-      </video>
     </section>
 
     <section class="case-section" aria-labelledby="screenshots">

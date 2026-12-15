@@ -30,12 +30,14 @@ const page = `<!doctype html>
   <link rel="stylesheet" href="../fuel-run.css">
   <script defer src="../fuel-score.js"></script>
   <script defer src="../case-nav.js"></script>
+  <link rel="stylesheet" href="../case-video.css">
+  <script defer src="../case-video.js"></script>
   <link rel="stylesheet" href="../truck-cursor.css?v=mobile-2">
   <script defer src="../assets/benzovoz-atlas.js"></script>
   <script defer src="../truck-cursor.js?v=mobile-3"></script>
 </head>
 <body>
-  <header class="toolbar"><a class="truck-brand" href="../index.html"><span class="truck-dock" aria-hidden="true"><span class="truck-sprite"></span></span><span>Маршрут · портфолио</span></a></header>
+  <header class="toolbar"><a class="truck-brand" href="../index.html"><span class="truck-dock" aria-hidden="true"><span class="truck-sprite"></span></span><span>ИИ-проекты</span></a></header>
 ${navigation}
   <main class="frame" id="main">
     <article class="case-draft">

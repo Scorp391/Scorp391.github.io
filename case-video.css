@@ -1,0 +1,64 @@
+.case-video-button {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+  padding: .5rem 1rem;
+  border: 1px solid #171811;
+  background: #e6f24a;
+  color: #171811;
+  font-weight: 700;
+  text-decoration: none;
+}
+.case-video-button:hover { background: #f8ff91; }
+
+.case-video-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  margin-block: 1rem;
+}
+
+.case-video-dialog {
+  width: min(58rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  padding: clamp(.75rem, 2vw, 1.5rem);
+  border: 1px solid #77796a;
+  background: #171811;
+  color: #fff;
+}
+.case-video-dialog::backdrop { background: #101408db; }
+.case-video-dialog form {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem;
+  margin-block-end: .75rem;
+}
+.case-video-dialog h2 {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: clamp(1rem, 3vw, 1.5rem);
+  line-height: 1.2;
+}
+.case-video-dialog button {
+  min-height: 44px;
+  padding: .25rem .75rem;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.case-video-dialog button:hover { background: #e6f24a; color: #171811; }
+.case-video-dialog video {
+  display: block;
+  width: 100%;
+  max-height: min(65dvh, calc(100dvh - 8rem));
+  margin-inline: auto;
+  background: #0b0c08;
+  object-fit: contain;
+}
+.case-video-dialog p { margin-block-start: .75rem; }
