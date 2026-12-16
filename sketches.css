@@ -87,6 +87,7 @@ figcaption { padding: 7px 12px; background: var(--ink); color: white; font-size:
 .chapter { padding-block: clamp(32px, 6vw, 88px); border-bottom: 1px solid var(--line); }
 .projects { scroll-margin-top: max(var(--route-clearance), 30vh); }
 .contact { min-height: clamp(168px, 35vh, 320px); }
+.contact-resume { margin-block-start: calc(2 * var(--unit)); }
 .contact-links {
   display: flex;
   flex-wrap: wrap;
