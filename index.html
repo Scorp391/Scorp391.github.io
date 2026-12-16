@@ -5,14 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Портфолио ИИ-проектов · Роман Венский</title>
   <meta name="description" content="Портфолио ИИ-проектов Романа Венского, геймдизайнера и Unity-разработчика. Проект «Бензовоз», разборы работы с ИИ и другие игры.">
-  <link rel="stylesheet" href="sketches.css?v=garage-2">
+  <link rel="stylesheet" href="sketches.css?v=images-1">
   <link rel="stylesheet" href="truck-cursor.css?v=mobile-2">
+  <link rel="stylesheet" href="media-viewer.css">
+  <script defer src="media-viewer.js"></script>
   <script defer src="assets/benzovoz-atlas.js"></script>
-  <script defer src="sketches.js?v=garage-1"></script>
-  <script defer src="truck-cursor.js?v=mobile-3"></script>
+  <script defer src="sketches.js?v=images-1"></script>
+  <script defer src="truck-cursor.js?v=images-1"></script>
   <link rel="stylesheet" href="fuel-run.css">
   <script defer src="fuel-score.js"></script>
-  <script defer src="fuel-run.js?v=score-1"></script>
+  <script defer src="fuel-run.js?v=images-1"></script>
 </head>
 <body>
   <a class="skip" href="#main">К содержанию</a>
@@ -80,35 +82,55 @@
           <h2 id="projects-title">Другие проекты</h2>
           <div class="project-gallery">
             <div class="project-list">
-              <a href="projects/robocode.html">
-                <img src="assets/robocode-program.png" alt="" loading="lazy">
-                <strong>RoboCode</strong>
-                <span>Обучающая игра</span>
-              </a>
-              <a href="projects/breathing.html">
-                <img src="assets/breathing-session.png" alt="" loading="lazy">
-                <strong>Дыхание</strong>
-                <span>Android-приложение</span>
-              </a>
-              <a href="projects/monster-battler.html">
-                <img src="assets/monsters-battle.png" alt="" loading="lazy">
-                <strong>Монстры батл</strong>
-                <span>Тактический автобой</span>
-              </a>
-              <a href="projects/katty-dreams.html">
-                <img src="assets/katty-walk-frames.webp" alt="" loading="lazy">
-                <strong>Katty Dreams</strong>
-                <span>2D-платформер</span>
-              </a>
-              <a href="projects/portfolio-route.html">
-                <img src="assets/portfolio-route-cover.jpg" alt="" loading="lazy">
-                <strong>Портфолио ИИ-проектов</strong>
-                <span>Сайт с мини-рейсом</span>
-              </a>
+              <div class="project-row">
+                <a class="project-thumb" href="assets/robocode-program.png" aria-label="Увеличить изображение: RoboCode">
+                  <img src="assets/robocode-program.png" alt="RoboCode" loading="lazy">
+                </a>
+                <a class="project-link" href="projects/robocode.html">
+                  <strong>RoboCode</strong>
+                  <span>Обучающая игра</span>
+                </a>
+              </div>
+              <div class="project-row">
+                <a class="project-thumb" href="assets/breathing-session.png" aria-label="Увеличить изображение: Дыхание">
+                  <img src="assets/breathing-session.png" alt="Дыхание" loading="lazy">
+                </a>
+                <a class="project-link" href="projects/breathing.html">
+                  <strong>Дыхание</strong>
+                  <span>Android-приложение</span>
+                </a>
+              </div>
+              <div class="project-row">
+                <a class="project-thumb" href="assets/monsters-battle.png" aria-label="Увеличить изображение: Монстры батл">
+                  <img src="assets/monsters-battle.png" alt="Монстры батл" loading="lazy">
+                </a>
+                <a class="project-link" href="projects/monster-battler.html">
+                  <strong>Монстры батл</strong>
+                  <span>Тактический автобой</span>
+                </a>
+              </div>
+              <div class="project-row">
+                <a class="project-thumb" href="assets/katty-walk-frames.webp" aria-label="Увеличить изображение: Katty Dreams">
+                  <img src="assets/katty-walk-frames.webp" alt="Katty Dreams" loading="lazy">
+                </a>
+                <a class="project-link" href="projects/katty-dreams.html">
+                  <strong>Katty Dreams</strong>
+                  <span>2D-платформер</span>
+                </a>
+              </div>
+              <div class="project-row">
+                <a class="project-thumb" href="assets/portfolio-route-cover.jpg" aria-label="Увеличить изображение: Портфолио ИИ-проектов">
+                  <img src="assets/portfolio-route-cover.jpg" alt="Портфолио ИИ-проектов" loading="lazy">
+                </a>
+                <a class="project-link" href="projects/portfolio-route.html">
+                  <strong>Портфолио ИИ-проектов</strong>
+                  <span>Сайт с мини-рейсом</span>
+                </a>
+              </div>
             </div>
-            <div class="catalog-preview" aria-hidden="true">
-              <img src="assets/robocode-program.png" alt="" loading="lazy">
-            </div>
+            <a class="catalog-preview" href="assets/robocode-program.png">
+              <img src="assets/robocode-program.png" alt="RoboCode" loading="lazy">
+            </a>
           </div>
         </section>
         <section class="chapter fuel-results" id="results" aria-labelledby="results-title" data-fuel-run>

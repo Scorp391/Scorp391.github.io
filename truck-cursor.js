@@ -40,7 +40,7 @@
   const main = document.querySelector("main");
   const surfaces = "h1, h2, h3, h4, h5, h6, a, button, video, table";
   const stickyNav = document.querySelector(".route-nav");
-  const dialog = document.querySelector(".truck-dialog");
+  const popupOpen = () => document.querySelector("dialog[open]");
   const settings = {
     margin: 6,
     speed: 440,
@@ -433,7 +433,7 @@
   }
 
   function follow(event) {
-    if (reducedMotion.matches || event.pointerType !== "mouse" || event.buttons || dialog?.open) return;
+    if (reducedMotion.matches || event.pointerType !== "mouse" || event.buttons || popupOpen()) return;
     driveTo(event, false);
   }
 
@@ -471,7 +471,7 @@
 
   function startTouch(event) {
     touchId = undefined;
-    if (event.touches.length !== 1 || reducedMotion.matches || dialog?.open ||
+    if (event.touches.length !== 1 || reducedMotion.matches || popupOpen() ||
       event.target.closest(touchControls)) return;
     const touch = event.touches[0];
     touchId = touch.identifier;
@@ -479,7 +479,7 @@
   }
 
   function moveTouch(event) {
-    if (touchId === undefined || event.touches.length !== 1 || dialog?.open) return;
+    if (touchId === undefined || event.touches.length !== 1 || popupOpen()) return;
     const touch = event.touches[0];
     if (touch.identifier === touchId) driveTo(touch, true);
   }
@@ -504,7 +504,7 @@
   }
 
   function boostOnWheel(event) {
-    if (event.ctrlKey || !event.deltaY || reducedMotion.matches || dialog?.open) return;
+    if (event.ctrlKey || !event.deltaY || reducedMotion.matches || popupOpen()) return;
     if (!space || idling || touchDriving) {
       const { clientX, clientY, target } = event;
       follow({ clientX, clientY, target, pointerType: "mouse" });

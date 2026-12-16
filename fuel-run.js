@@ -2,7 +2,7 @@
   const results = document.querySelector("[data-fuel-run]");
   const object = document.querySelector("[data-fuel-object]");
   const label = object.querySelector("[data-fuel-label]");
-  const dialog = document.querySelector(".truck-dialog");
+  const popupOpen = () => document.querySelector("dialog[open]");
   const input = matchMedia("(any-pointer: fine), (any-pointer: coarse)");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const compactInput = matchMedia("(max-width: 720px) and (any-pointer: coarse)");
@@ -102,7 +102,7 @@
 
   function showWhenReady() {
     clearTimeout(wakeTimer);
-    if (readyAt === undefined || !playable() || document.hidden || dialog.open || scrollTimer !== undefined) {
+    if (readyAt === undefined || !playable() || document.hidden || popupOpen() || scrollTimer !== undefined) {
       object.hidden = true;
       return;
     }
@@ -156,7 +156,7 @@
   results.addEventListener("fuel-truck-position", ({ detail }) => {
     const previous = truck || detail;
     truck = detail;
-    if (!truck || object.hidden || document.hidden || dialog.open) return;
+    if (!truck || object.hidden || document.hidden || popupOpen()) return;
     if (!intersectsTruck(previous, truck, viewportPoint(location))) return;
 
     object.hidden = true;
@@ -212,6 +212,7 @@
   reducedMotion.addEventListener("change", refreshAvailability);
   addEventListener("scroll", schedulePlacement, { passive: true });
   addEventListener("resize", schedulePlacement);
-  dialog.addEventListener("toggle", showWhenReady);
-  dialog.addEventListener("close", showWhenReady);
+  document.addEventListener("close", (event) => {
+    if (event.target instanceof HTMLDialogElement) showWhenReady();
+  }, true);
 })();

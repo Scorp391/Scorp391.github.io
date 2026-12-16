@@ -97,10 +97,14 @@ turntable.addEventListener("pointermove", (event) => {
 
 turntable.addEventListener("lostpointercapture", () => { drag = null; });
 
-const preview = document.querySelector(".catalog-preview img");
-for (const link of document.querySelectorAll(".project-list a")) {
-  const image = link.querySelector("img");
-  const updatePreview = () => { preview.src = image.src; };
-  link.addEventListener("pointerenter", updatePreview);
-  link.addEventListener("focus", updatePreview);
+const preview = document.querySelector(".catalog-preview");
+for (const row of document.querySelectorAll(".project-row")) {
+  const image = row.querySelector("img");
+  const updatePreview = () => {
+    preview.href = image.src;
+    preview.querySelector("img").src = image.src;
+    preview.querySelector("img").alt = image.alt;
+  };
+  row.addEventListener("pointerenter", updatePreview);
+  row.addEventListener("focusin", updatePreview);
 }
