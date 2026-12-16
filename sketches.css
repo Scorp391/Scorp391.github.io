@@ -107,7 +107,7 @@ figcaption { padding: 7px 12px; background: var(--ink); color: white; font-size:
   border-top: 1px solid var(--line);
 }
 .project-list img { width: 100%; max-width: 180px; aspect-ratio: 16 / 9; object-fit: cover; }
-.project-list img[src$="portfolio-route-cover.jpg"] { aspect-ratio: auto; }
+.project-list img:is([src$="portfolio-route-cover.jpg"], [src$="katty-walk-frames.webp"]) { aspect-ratio: auto; }
 .project-list span { font-size: .9rem; }
 .project-list a:is(:hover, :focus-visible) { background: var(--accent); }
 .catalog-preview { display: none; }
@@ -143,13 +143,13 @@ figcaption { padding: 7px 12px; background: var(--ink); color: white; font-size:
     background: var(--ink);
   }
   .catalog-preview img { width: 100%; height: 248px; object-fit: contain; }
-  .catalog-preview:has(img[src$="portfolio-route-cover.jpg"]) {
+  .catalog-preview:has(img:is([src$="portfolio-route-cover.jpg"], [src$="katty-walk-frames.webp"])) {
     min-height: 0;
     padding: 0;
     border: 1px solid var(--line);
     background: var(--paper);
   }
-  .catalog-preview img[src$="portfolio-route-cover.jpg"] { height: auto; }
+  .catalog-preview img:is([src$="portfolio-route-cover.jpg"], [src$="katty-walk-frames.webp"]) { height: auto; }
 }
 
 @media (max-width: 720px) {

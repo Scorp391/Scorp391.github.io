@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Катти из референсов и спрайтов, анимация в Unity и настройка управления в платформере Katty Dreams.">
+  <meta name="theme-color" content="#f4f1e8">
+  <title>Katty Dreams · Роман Венский</title>
+  <link rel="stylesheet" href="../styles.css?v=skip-focus">
+  <link rel="stylesheet" href="../case-nav.css?v=5">
+  <link rel="stylesheet" href="../fuel-run.css">
+  <script defer src="../fuel-score.js"></script>
+  <script defer src="../case-nav.js"></script>
+  <link rel="stylesheet" href="../case-video.css">
+  <script defer src="../case-video.js"></script>
+  <link rel="stylesheet" href="../truck-cursor.css?v=mobile-2">
+  <script defer src="../assets/benzovoz-atlas.js"></script>
+  <script defer src="../truck-cursor.js?v=mobile-3"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержанию</a>
+  <nav class="case-bar route-nav" aria-label="Навигация по кейсу">
+    <div class="case-bar-inner">
+      <a class="case-back" href="../index.html#projects" data-case-back>Назад</a>
+      <details class="case-toc" open>
+        <summary>В этом кейсе</summary>
+        <ul>
+          <li><a href="#references">Референсы</a></li>
+          <li><a href="#character">Героиня в AutoSprite</a></li>
+          <li><a href="#controls">Настройка управления</a></li>
+        </ul>
+      </details>
+      <a class="fuel-score" href="../index.html#results"><span>Очки <strong data-fuel-score>0</strong></span></a>
+    </div>
+  </nav>
+  <main id="main" class="wrap case">
+    <div class="detail case-intro">
+      <figure class="detail-image case-cover case-cover--natural">
+        <a class="screenshot-link" href="../assets/katty-walk-frames.webp" aria-label="Кадры анимации Катти в полном размере">
+          <img src="../assets/katty-walk-frames.webp" width="1152" height="304" alt="Пять последовательных кадров походки Катти, героини в белой футболке и светлых джинсах">
+        </a>
+        <figcaption>Катти в движении · кадры из рабочего спрайт-листа</figcaption>
+      </figure>
+      <div class="detail-copy">
+        <div class="card-meta"><span>Unity · 2D-платформер</span><span class="status">Рабочий прототип</span></div>
+        <h1>Katty Dreams</h1>
+        <p class="lead">Катти просыпается внутри нарисованного сна и ищет выход. В основе замысла два образа одного мира, нарисованный и пиксельный. Знакомая преграда может вести себя по-разному в каждом из них.</p>
+        <p><strong>Моя роль</strong> — геймдизайн, работа с образом героини и настройка управления в Unity.</p>
+        <div class="case-video-actions">
+          <a class="case-video-button" href="../assets/katty-dreams-demo.mp4" data-case-video="Katty Dreams · управление в Painted World"><span aria-hidden="true">▶</span> Смотреть видео</a>
+        </div>
+      </div>
+    </div>
+    <section class="case-section" aria-labelledby="references">
+      <h2 id="references">Референсы</h2>
+      <div class="process">
+        <div>
+          <h3>Задача</h3>
+          <p>Передать характер Катти через движение. Она оглядывается в непривычном месте и идёт осторожно, словно пытается понять, куда попала.</p>
+        </div>
+        <div>
+          <h3>Процесс</h3>
+          <p>Референсы задавали позы, пропорции и характер походки. Для будущего пиксельного образа запланировал взять те же ориентиры и выравнивать кадры по стопам, чтобы при смене образа персонаж оставался на месте.</p>
+        </div>
+      </div>
+    </section>
+    <section class="case-section" aria-labelledby="character">
+      <h2 id="character">Героиня в AutoSprite</h2>
+      <div class="process">
+        <div>
+          <h3>Использование ИИ</h3>
+          <p>Использовал AutoSprite для покадровых вариантов героини. При отборе смотрел, как сохраняются силуэт, одежда и поза между кадрами. В Unity собрал клипы для покоя и ходьбы.</p>
+        </div>
+        <div>
+          <h3>Результат</h3>
+          <p>Получились рабочие листы кадров. В анимации покоя читается реакция Катти на окружение, а походка задаёт темп движения. Эти клипы можно проверять отдельно от физики прыжка.</p>
+        </div>
+      </div>
+      <figure class="detail-image case-evidence-wide">
+        <a class="screenshot-link" href="../assets/katty-idle-frames.webp" aria-label="Кадры анимации покоя Катти в полном размере">
+          <img src="../assets/katty-idle-frames.webp" width="1152" height="304" alt="Пять кадров анимации Катти в состоянии покоя" loading="lazy">
+        </a>
+        <figcaption>Анимация покоя · фрагмент рабочего спрайт-листа</figcaption>
+      </figure>
+    </section>
+    <section class="case-section" aria-labelledby="controls">
+      <h2 id="controls">Настройка управления</h2>
+      <div class="process">
+        <div>
+          <h3>Задача и процесс</h3>
+          <p>Движение должно отзываться на нажатие, а прыжок позволять выбрать точку приземления. Для этого в тестовом контроллере раздельно настроены ускорение на земле и в воздухе, начальная скорость прыжка и реакция на раннее отпускание кнопки.</p>
+        </div>
+        <div>
+          <h3>Результат</h3>
+          <p>Контроллер запоминает нажатие незадолго до приземления и даёт короткое окно для прыжка после схода с края. Эти параметры можно менять в Inspector и проверять на одном и том же участке Painted World.</p>
+        </div>
+      </div>
+      <figure class="detail-image case-evidence-wide">
+        <a class="screenshot-link" href="../assets/katty-painted-world.webp" aria-label="Скриншот тестовой сцены в полном размере">
+          <img src="../assets/katty-painted-world.webp" width="1120" height="630" alt="Катти на стартовой платформе Painted World. В верхнем углу подсказки управления." loading="lazy">
+        </a>
+        <figcaption>Painted World · стартовый участок для проверки движения и прыжка</figcaption>
+      </figure>
+    </section>
+  </main>
+</body>
+</html>
